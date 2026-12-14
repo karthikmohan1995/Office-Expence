@@ -55,9 +55,11 @@ tfoot td{font-weight:700;background:var(--head)}
 </head>
 <body>
 <div id="login" class="box noprint">
-  <h2>Office Expense – Login</h2>
-  <label>Email<input id="user" type="email" autocomplete="off"></label>
-  <label>Password<input id="pass" type="password" autocomplete="new-password"></label>
+  <h2 id="authTitle">Login</h2>
+  <div class="reg" hidden><label>Full name<input id="rname"></label><label>Department<input id="rdept"></label></div>
+  <label>Email<input id="user" type="email" autocomplete="username"></label>
+  <label>Password<input id="pass" type="password" autocomplete="current-password"></label>
+  <div class="reg" hidden><label>Confirm password<input id="pass2" type="password" autocomplete="new-password"></label></div>
   <div class="bar"><button id="signin">Login</button><button class="alt" id="signup">New account</button><button class="alt" id="forgot">Forgot password</button></div>
   <p id="msg" role="alert"></p>
 </div>
@@ -93,15 +95,15 @@ tfoot td{font-weight:700;background:var(--head)}
   <p class="printonly" id="info"></p>
   <div class="scroll">
   <table>
-    <thead><tr><th>S.No</th><th>Date</th><th>Category</th><th>Detail</th><th>Bill no</th><th class="num">Amount (₹)</th><th>Bill</th><th class="noprint">Action</th></tr></thead>
+    <thead><tr><th>S.No</th><th>Code</th><th>Date</th><th>Category</th><th>Detail</th><th>Bill no</th><th class="num">Amount (₹)</th><th>Bill</th><th class="noprint">Action</th></tr></thead>
     <tbody id="rows"></tbody>
-    <tfoot><tr><td colspan="5">Total</td><td class="num" id="total"></td><td></td><td class="noprint"></td></tr></tfoot>
+    <tfoot><tr><td colspan="6">Total</td><td class="num" id="total"></td><td></td><td class="noprint"></td></tr></tfoot>
   </table>
   </div>
   <div class="printonly"><div class="sign"><span>Prepared by</span><span>Checked by</span><span>Approved by</span></div></div>
   <div class="bar noprint">
     <button id="print">Print</button>
-    <button class="alt" id="csv">Excel download (CSV)</button>
+    <button class="alt" id="xlsx">Download Excel</button>
     <button class="del" id="clear">Delete all</button>
   </div>
 </div>
@@ -111,8 +113,9 @@ tfoot td{font-weight:700;background:var(--head)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script>
-// ▼▼▼ Unga Firebase config-a inga paste pannunga ▼▼▼
+// Firebase settings
 const firebaseConfig = {
   apiKey: "AIzaSyBZUguc_wQE2MiNXjohtXr4FHU_DNsP1Bc",
   authDomain: "office-expence.firebaseapp.com",
@@ -121,7 +124,6 @@ const firebaseConfig = {
   messagingSenderId: "455282656499",
   appId: "1:455282656499:web:f2358f0d92ee2255a46386"
 };
-// ▲▲▲
 const $=id=>document.getElementById(id);
 let list=[],imgs=[],editId=null,me=null,armed=false,busy=0,pics={};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -131,16 +133,17 @@ const dmy=d=>d.split('-').reverse().join('-');
 let auth,db;
 try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore()}catch(e){}
 const col=n=>me.collection(n);
-const fail=e=>alert('Firebase-la save/load aagala: '+(e.code||e.message));
+const fail=e=>alert('Could not save or load: '+(e.code||e.message));
 const saveProfile=()=>me.set({name:$('name').value,dept:$('dept').value,month:$('month').value}).catch(fail);
+const code=n=>'EXP-'+String(n).padStart(3,'0');
 function render(){
   list.sort((a,b)=>a.date.localeCompare(b.date));
-  $('rows').innerHTML=list.map((e,i)=>`<tr><td>${i+1}</td><td>${dmy(e.date)}</td><td>${esc(e.cat)}</td><td>${esc(e.detail)}</td><td>${esc(e.billno)}</td><td class="num">${money(e.amount)}</td><td>${e.imgs.length?'Yes':'No'}</td><td class="noprint"><button class="alt" data-edit="${e.id}">Edit</button><button class="del" data-del="${e.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="8">Innum expense illa. Mela add pannunga.</td></tr>';
+  $('rows').innerHTML=list.map((e,i)=>`<tr><td>${i+1}</td><td>${code(i+1)}</td><td>${dmy(e.date)}</td><td>${esc(e.cat)}</td><td>${esc(e.detail)}</td><td>${esc(e.billno)}</td><td class="num">${money(e.amount)}</td><td>${e.imgs.length?'Attached ('+e.imgs.length+')':'No bill'}</td><td class="noprint"><button class="alt" data-edit="${e.id}">Edit</button><button class="del" data-del="${e.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="9">No expenses yet. Add one above.</td></tr>';
   $('total').textContent=money(list.reduce((s,e)=>s+e.amount,0));
   $('info').textContent=`Name: ${$('name').value}   |   Department: ${$('dept').value}   |   Month: ${$('month').value.split('-').reverse().join('-')}`;
   const withImg=list.map((e,i)=>[e,i+1]).filter(([e])=>e.imgs.length);
   $('bills').className=withImg.length?'has':'';
-  $('bills').innerHTML='<h2>Bill copies</h2>'+withImg.map(([e,n])=>`<div class="bill"><p>${n}. ${dmy(e.date)} – ${esc(e.detail)} – ₹${money(e.amount)}</p>${e.imgs.map(id=>`<img src="${pics[id]||''}" alt="Bill ${n}">`).join('')}</div>`).join('');
+  $('bills').innerHTML='<h2>Bill copies</h2>'+withImg.map(([e,n])=>`<div class="bill"><p>S.No ${n} | ${code(n)} | ${dmy(e.date)} – ${esc(e.detail)} – ₹${money(e.amount)}</p>${e.imgs.map(id=>`<img src="${pics[id]||''}" alt="Bill ${code(n)}">`).join('')}</div>`).join('');
 }
 function thumbs(){
   $('thumbs').innerHTML=imgs.map((p,i)=>`<div><img src="${p.src}" alt="Bill"><button class="del" data-img="${i}">Remove</button></div>`).join('');
@@ -169,8 +172,8 @@ function shrink(file){
 $('files').onchange=async ev=>{
   busy++;$('save').disabled=true;
   for(const f of [...ev.target.files]){
-    if(imgs.length>=5){alert('Oru expense-ku 5 photos dhaan.');break}
-    try{imgs.push({id:col('images').doc().id,src:await shrink(f)})}catch{alert(f.name+' open aagala. JPG or PNG use pannunga.')}
+    if(imgs.length>=5){alert('Only 5 photos for one expense.');break}
+    try{imgs.push({id:col('images').doc().id,src:await shrink(f)})}catch{alert(f.name+' cannot be opened. Use JPG or PNG.')}
   }
   ev.target.value='';thumbs();
   if(!--busy)$('save').disabled=false;
@@ -178,7 +181,7 @@ $('files').onchange=async ev=>{
 $('thumbs').onclick=e=>{const i=e.target.dataset.img;if(i!==undefined){imgs.splice(i,1);thumbs()}};
 $('save').onclick=async()=>{
   const date=$('date').value,detail=$('detail').value.trim(),amount=parseFloat($('amount').value);
-  if(!date||!detail||!(amount>=0))return alert('Date, detail, amount fill pannunga.');
+  if(!date||!detail||!(amount>=0))return alert('Enter date, detail and amount.');
   const id=editId||col('expenses').doc().id,old=list.find(x=>x.id===id);
   const e={id,date,cat:$('cat').value,detail,billno:$('billno').value.trim(),amount,imgs:imgs.map(p=>p.id)};
   const batch=db.batch();
@@ -223,37 +226,109 @@ $('clear').onclick=()=>{
   remove([...list]).then(()=>{reset();render()}).catch(fail);
 };
 $('print').onclick=()=>window.print();
-$('csv').onclick=()=>{
-  const q=v=>{let s=String(v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
-  const rows=[['S.No','Date','Category','Detail','Bill no','Amount'],...list.map((e,i)=>[i+1,dmy(e.date),e.cat,e.detail,e.billno,e.amount]),['','','','','Total',list.reduce((s,e)=>s+e.amount,0)]];
+async function excel(){
+  const wb=new ExcelJS.Workbook();
+  const setup={paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0};
+  const box={style:'thin'},border={top:box,left:box,bottom:box,right:box};
+  const ws=wb.addWorksheet('Expenses',{pageSetup:{...setup}});
+  ws.columns=[7,11,12,15,34,12,14,15].map(width=>({width}));
+  ws.addRow(['Office Expense Report']).font={bold:true,size:16};
+  ws.addRow([`Name: ${$('name').value}   Department: ${$('dept').value}   Month: ${$('month').value}`]);
+  ws.addRow([]);
+  const line=(values,bold)=>{
+    const row=ws.addRow(values);
+    row.eachCell({includeEmpty:true},c=>{c.border=border;c.alignment={vertical:'top',wrapText:true};if(bold)c.font={bold:true}});
+    row.getCell(7).numFmt='#,##0.00';
+  };
+  line(['S.No','Code','Date','Category','Detail','Bill no','Amount (₹)','Bill'],true);
+  list.forEach((e,i)=>line([i+1,code(i+1),dmy(e.date),e.cat,e.detail,e.billno,e.amount,e.imgs.length?'Attached ('+e.imgs.length+')':'No bill']));
+  const total=list.reduce((t,e)=>t+e.amount,0),last=4+list.length;
+  line(['','','','','','Total',list.length?{formula:`SUM(G5:G${last})`,result:total}:0,''],true);
+  ws.addRow([]);ws.addRow([]);
+  ws.addRow(['Prepared by','','','Checked by','','','Approved by']);
+
+  const bs=wb.addWorksheet('Bills',{pageSetup:{...setup}});
+  bs.getColumn(1).width=90;
+  let row=1,used=0;
+  for(const [i,e] of list.entries()){
+    for(const [k,id] of e.imgs.entries()){
+      if(!pics[id])continue;
+      const im=new Image();im.src=pics[id];await im.decode();
+      const f=Math.min(1,600/im.width,420/im.height),w=Math.round(im.width*f),h=Math.round(im.height*f);
+      const rows=Math.ceil(h/20)+2;
+      if(used&&used+rows>48){bs.getRow(row-1).addPageBreak();used=0}
+      const head=bs.getCell(row,1);
+      head.value=`S.No ${i+1} | ${code(i+1)} | ${dmy(e.date)} | ${e.detail} | ₹${money(e.amount)} | Photo ${k+1} of ${e.imgs.length}`;
+      head.font={bold:true};head.border=border;
+      for(let r=row;r<row+rows;r++)bs.getRow(r).height=15;
+      bs.addImage(wb.addImage({base64:pics[id],extension:'jpeg'}),{tl:{col:0,row:row},ext:{width:w,height:h}});
+      row+=rows;used+=rows;
+    }
+  }
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));
-  a.download='expense-'+($('month').value||'report')+'.csv';a.click();
-};
+  a.href=URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  a.download='expense-'+($('month').value||'report')+'.xlsx';a.click();
+}
+$('xlsx').onclick=()=>excel().catch(()=>alert('Excel download failed. Check your internet and reload.'));
 ['name','dept','month'].forEach(i=>$(i).onchange=()=>{render();saveProfile()});
 $('date').valueAsDate=new Date();
 const say=m=>$('msg').textContent=m;
-async function go(method){
-  if(!auth)return say('Firebase config sariya paste pannala, illa internet illa.');
-  const email=$('user').value.trim();
-  if(!email)return say('Email type pannunga.');
-  say('Wait pannunga...');
-  try{
-    if(method==='reset'){await auth.sendPasswordResetEmail(email);return say('Account irundha reset mail varum.')}
-    await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
-    await auth[method](email,$('pass').value);
-  }catch(e){say('Aagala: '+e.code)}
+let registering=false,regMode=false,working=false;
+function mode(reg){
+  regMode=reg;
+  document.querySelectorAll('.reg').forEach(x=>x.hidden=!reg);
+  $('authTitle').textContent=reg?'Register':'Login';
+  $('signin').textContent=reg?'Register':'Login';
+  $('signup').textContent=reg?'Back to login':'New account';
+  $('forgot').hidden=reg;
+  $('pass').value=$('pass2').value='';say('');
 }
-$('signin').onclick=()=>go('signInWithEmailAndPassword');
-$('signup').onclick=()=>go('createUserWithEmailAndPassword');
-$('forgot').onclick=()=>go('reset');
-$('pass').onkeydown=e=>{if(e.key==='Enter')$('signin').click()};
+const errors={
+  'auth/invalid-credential':'Wrong email or password.',
+  'auth/invalid-email':'Enter a valid email.',
+  'auth/missing-password':'Enter your password.',
+  'auth/weak-password':'Password must be at least 6 characters.',
+  'auth/email-already-in-use':'This email is already registered. Please login.',
+  'auth/admin-restricted-operation':'Registration is closed. Ask your admin.',
+  'auth/network-request-failed':'Check your internet connection.'
+};
+async function go(reset){
+  if(!auth)return say('Cannot connect. Check your internet.');
+  if(working)return;
+  const email=$('user').value.trim(),pass=$('pass').value,name=$('rname').value.trim(),dept=$('rdept').value.trim();
+  if(!email)return say('Enter your email.');
+  if(!reset&&regMode){
+    if(!name||!dept)return say('Enter your name and department.');
+    if(pass!==$('pass2').value)return say('Passwords do not match.');
+  }
+  working=true;say('Please wait...');
+  try{
+    if(reset){await auth.sendPasswordResetEmail(email);say('If this email is registered, you will get a reset link.')}
+    else{
+      await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+      if(regMode){
+        registering=true;
+        const {user}=await auth.createUserWithEmailAndPassword(email,pass);
+        let saved=true;
+        await db.collection('users').doc(user.uid).set({name,dept,month:''}).catch(()=>saved=false);
+        await auth.signOut();
+        registering=false;mode(false);
+        say(saved?'Account created. Please login.':'Account created, but name was not saved. Login and type it again.');
+      }else await auth.signInWithEmailAndPassword(email,pass);
+    }
+  }catch(e){registering=false;say(errors[e.code]||'Something went wrong: '+e.code)}
+  working=false;
+}
+$('signin').onclick=()=>go();
+$('signup').onclick=()=>mode(!regMode);
+$('forgot').onclick=()=>go(true);
+$('pass').onkeydown=$('pass2').onkeydown=e=>{if(e.key==='Enter')go()};
 const logout=()=>auth.signOut().then(()=>location.reload());
 $('logout').onclick=logout;
 let idle;
 ['click','keydown','input'].forEach(n=>addEventListener(n,()=>{clearTimeout(idle);if(me)idle=setTimeout(logout,600000)}));
 if(auth)auth.onAuthStateChanged(async u=>{
-  if(!u)return;
+  if(!u||registering)return;
   me=db.collection('users').doc(u.uid);
   try{
     const [p,ex,im]=await Promise.all([me.get(),col('expenses').get(),col('images').get()]);
@@ -261,7 +336,7 @@ if(auth)auth.onAuthStateChanged(async u=>{
     ['name','dept','month'].forEach(i=>$(i).value=d[i]||'');
     list=ex.docs.map(x=>x.data());
     im.docs.forEach(x=>pics[x.id]=x.data().data);
-  }catch(e){me=null;return say('Data load aagala: '+e.code+'. Rules check pannunga.')}
+  }catch(e){me=null;return say('Could not load your data: '+e.code)}
   $('who').textContent='Login: '+u.email;
   $('pass').value='';say('');
   $('login').hidden=true;document.querySelector('main').hidden=false;

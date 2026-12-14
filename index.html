@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Office Expense Report</title>
 <style>
-:root{color-scheme:light;--bg:#eef2f0;--card:#fff;--ink:#17231f;--line:#b9c6c0;--head:#dcebe3;--main:#176b4d;--on:#fff;--bad:#b3261e}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111815;--card:#1a2420;--ink:#e6eeea;--line:#3b4b44;--head:#243b31;--main:#5cc79c;--on:#08130e;--bad:#ff8a80}}
+:root{color-scheme:light;--bg:#eef2f0;--card:#fff;--ink:#17231f;--line:#b9c6c0;--head:#dcebe3;--main:#176b4d;--on:#fff;--bad:#b3261e;--badge:#e3f2fd;--badge-ink:#0d47a1}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111815;--card:#1a2420;--ink:#e6eeea;--line:#3b4b44;--head:#243b31;--main:#5cc79c;--on:#08130e;--bad:#ff8a80;--badge:#1c3144;--badge-ink:#90caf9}}
 *{box-sizing:border-box}
 body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:14px/1.4 Calibri,"Segoe UI",sans-serif}
-main{max-width:1000px;margin:auto}
+main{max-width:1050px;margin:auto}
 h1{margin:0 0 12px;font-size:24px}
 h2{font-size:17px;margin:0 0 8px}
 .box{background:var(--card);border:1px solid var(--line);padding:12px;margin-bottom:12px}
@@ -17,10 +17,11 @@ h2{font-size:17px;margin:0 0 8px}
 label{display:block;font-weight:600}
 input,select{width:100%;padding:7px;margin-top:2px;font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 button{font:inherit;font-weight:600;padding:8px 14px;border:1px solid var(--main);background:var(--main);color:var(--on);cursor:pointer}
+button:disabled{opacity:0.5;cursor:not-allowed}
 button.alt{background:transparent;color:var(--main)}
 button.del{background:transparent;border-color:var(--bad);color:var(--bad)}
 td button{padding:3px 8px;margin:1px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .thumbs div{text-align:center}
 .thumbs img{display:block;width:80px;height:80px;object-fit:cover;border:1px solid var(--line)}
@@ -32,8 +33,12 @@ th{background:var(--head)}
 tfoot td{font-weight:700;background:var(--head)}
 #bills,.printonly{display:none}
 [hidden]{display:none!important}
-#login{max-width:340px;margin:40px auto}
+#login{max-width:360px;margin:40px auto}
 #login label{margin-bottom:8px}
+#msg{color:var(--bad);font-weight:600;margin:8px 0 0}
+#msg.ok{color:var(--main)}
+.admin-bar{border-left:4px solid var(--main);background:var(--head)}
+.badge{display:inline-block;padding:2px 8px;font-size:12px;font-weight:700;background:var(--badge);color:var(--badge-ink);border-radius:4px;margin-left:6px}
 @page{size:A4;margin:12mm}
 @media print{
   #login{display:none!important}
@@ -56,29 +61,75 @@ tfoot td{font-weight:700;background:var(--head)}
 <body>
 <div id="login" class="box noprint">
   <h2 id="authTitle">Login</h2>
-  <div class="reg" hidden><label>Full name<input id="rname"></label><label>Department<input id="rdept"></label></div>
-  <label>Email<input id="user" type="email" autocomplete="username"></label>
-  <label>Password<input id="pass" type="password" autocomplete="current-password"></label>
-  <div class="reg" hidden><label>Confirm password<input id="pass2" type="password" autocomplete="new-password"></label></div>
-  <div class="bar"><button id="signin">Login</button><button class="alt" id="signup">New account</button><button class="alt" id="forgot">Forgot password</button></div>
+  <div class="reg" hidden>
+    <label>Full name<input id="rname" placeholder="Enter your full name"></label>
+    <label>Department<input id="rdept" placeholder="e.g. Sales, Accounts"></label>
+  </div>
+  <label>Email<input id="user" type="email" autocomplete="username" placeholder="name@company.com"></label>
+  <label>Password<input id="pass" type="password" autocomplete="current-password" placeholder="Min 6 characters"></label>
+  <div class="reg" hidden>
+    <label>Confirm password<input id="pass2" type="password" autocomplete="new-password" placeholder="Re-enter password"></label>
+  </div>
+  <div class="bar">
+    <button id="signin">Login</button>
+    <button class="alt" id="signup">New account</button>
+    <button class="alt" id="forgot">Forgot password</button>
+  </div>
   <p id="msg" role="alert"></p>
 </div>
 
 <main hidden>
-<h1>Office Expense Report</h1>
+<h1>Office Expense Report <span id="adminBadge" class="badge" hidden>ADMIN</span></h1>
 <p class="noprint"><b id="who"></b> <button class="alt" id="logout">Logout</button></p>
 
-<div class="box grid noprint">
+<!-- Admin Controls -->
+<div id="adminPanel" class="box admin-bar noprint" hidden>
+  <h2>Admin View — All Employees Expenses</h2>
+  <div class="grid">
+    <label>View Mode
+      <select id="adminMode">
+        <option value="all">All Employees (Combined)</option>
+        <option value="mine">My Own Expenses Only</option>
+      </select>
+    </label>
+    <label id="empFilterBox">Filter by Employee
+      <select id="empFilter">
+        <option value="ALL">All Employees</option>
+      </select>
+    </label>
+    <label id="monthFilterBox">Filter by Month
+      <input id="adminMonth" type="month">
+    </label>
+  </div>
+  <div class="bar">
+    <button class="alt" id="refreshAdmin">Refresh All Data</button>
+    <span id="adminStatus" style="font-size:13px"></span>
+  </div>
+</div>
+
+<!-- User Profile Box -->
+<div id="profileBox" class="box grid noprint">
   <label>Name<input id="name"></label>
   <label>Department<input id="dept"></label>
   <label>Month<input id="month" type="month"></label>
 </div>
 
-<div class="box noprint">
+<!-- Add Expense Form -->
+<div id="entryBox" class="box noprint">
   <h2 id="formTitle">Add expense</h2>
   <div class="grid">
     <label>Date<input id="date" type="date"></label>
-    <label>Category<select id="cat"><option>Travel</option><option>Food</option><option>Stationery</option><option>Courier</option><option>Fuel</option><option>Maintenance</option><option>Other</option></select></label>
+    <label>Category
+      <select id="cat">
+        <option>Travel</option>
+        <option>Food</option>
+        <option>Stationery</option>
+        <option>Courier</option>
+        <option>Fuel</option>
+        <option>Maintenance</option>
+        <option>Other</option>
+      </select>
+    </label>
     <label>Expense detail<input id="detail"></label>
     <label>Bill no<input id="billno"></label>
     <label>Amount (₹)<input id="amount" type="number" min="0" step="0.01"></label>
@@ -91,13 +142,34 @@ tfoot td{font-weight:700;background:var(--head)}
   </div>
 </div>
 
+<!-- Expense Report Table -->
 <div class="box">
   <p class="printonly" id="info"></p>
   <div class="scroll">
   <table>
-    <thead><tr><th>S.No</th><th>Code</th><th>Date</th><th>Category</th><th>Detail</th><th>Bill no</th><th class="num">Amount (₹)</th><th>Bill</th><th class="noprint">Action</th></tr></thead>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Code</th>
+        <th class="empCol" hidden>Employee</th>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Detail</th>
+        <th>Bill no</th>
+        <th class="num">Amount (₹)</th>
+        <th>Bill</th>
+        <th class="noprint actionCol">Action</th>
+      </tr>
+    </thead>
     <tbody id="rows"></tbody>
-    <tfoot><tr><td colspan="6">Total</td><td class="num" id="total"></td><td></td><td class="noprint"></td></tr></tfoot>
+    <tfoot>
+      <tr>
+        <td id="totalColSpan" colspan="6">Total</td>
+        <td class="num" id="total">0.00</td>
+        <td></td>
+        <td class="noprint actionCol"></td>
+      </tr>
+    </tfoot>
   </table>
   </div>
   <div class="printonly"><div class="sign"><span>Prepared by</span><span>Checked by</span><span>Approved by</span></div></div>
@@ -110,12 +182,14 @@ tfoot td{font-weight:700;background:var(--head)}
 
 <section id="bills"></section>
 </main>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script>
-// Firebase settings
+const ADMIN_EMAIL = "karthikmohan6473@gmail.com";
+
 const firebaseConfig = {
   apiKey: "AIzaSyBZUguc_wQE2MiNXjohtXr4FHU_DNsP1Bc",
   authDomain: "office-expence.firebaseapp.com",
@@ -124,224 +198,582 @@ const firebaseConfig = {
   messagingSenderId: "455282656499",
   appId: "1:455282656499:web:f2358f0d92ee2255a46386"
 };
-const $=id=>document.getElementById(id);
-let list=[],imgs=[],editId=null,me=null,armed=false,busy=0,pics={};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const money=n=>n.toLocaleString('en-IN',{minimumFractionDigits:2});
-const dmy=d=>d.split('-').reverse().join('-');
 
-let auth,db;
-try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore()}catch(e){}
-const col=n=>me.collection(n);
-const fail=e=>alert('Could not save or load: '+(e.code||e.message));
-const saveProfile=()=>me.set({name:$('name').value,dept:$('dept').value,month:$('month').value}).catch(fail);
-const code=n=>'EXP-'+String(n).padStart(3,'0');
-function render(){
-  list.sort((a,b)=>a.date.localeCompare(b.date));
-  $('rows').innerHTML=list.map((e,i)=>`<tr><td>${i+1}</td><td>${code(i+1)}</td><td>${dmy(e.date)}</td><td>${esc(e.cat)}</td><td>${esc(e.detail)}</td><td>${esc(e.billno)}</td><td class="num">${money(e.amount)}</td><td>${e.imgs.length?'Attached ('+e.imgs.length+')':'No bill'}</td><td class="noprint"><button class="alt" data-edit="${e.id}">Edit</button><button class="del" data-del="${e.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="9">No expenses yet. Add one above.</td></tr>';
-  $('total').textContent=money(list.reduce((s,e)=>s+e.amount,0));
-  $('info').textContent=`Name: ${$('name').value}   |   Department: ${$('dept').value}   |   Month: ${$('month').value.split('-').reverse().join('-')}`;
-  const withImg=list.map((e,i)=>[e,i+1]).filter(([e])=>e.imgs.length);
-  $('bills').className=withImg.length?'has':'';
-  $('bills').innerHTML='<h2>Bill copies</h2>'+withImg.map(([e,n])=>`<div class="bill"><p>S.No ${n} | ${code(n)} | ${dmy(e.date)} – ${esc(e.detail)} – ₹${money(e.amount)}</p>${e.imgs.map(id=>`<img src="${pics[id]||''}" alt="Bill ${code(n)}">`).join('')}</div>`).join('');
+const $ = id => document.getElementById(id);
+let myList = [], allList = [], allUsers = {}, imgs = [], editId = null, me = null, currentUser = null, isAdmin = false, armed = false, busy = 0, pics = {};
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const money = n => Number(n || 0).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const dmy = d => d ? d.split('-').reverse().join('-') : '';
+const code = n => 'EXP-' + String(n).padStart(3, '0');
+
+let auth, db;
+try {
+  firebase.initializeApp(firebaseConfig);
+  auth = firebase.auth();
+  db = firebase.firestore();
+} catch (e) {
+  console.error(e);
 }
-function thumbs(){
-  $('thumbs').innerHTML=imgs.map((p,i)=>`<div><img src="${p.src}" alt="Bill"><button class="del" data-img="${i}">Remove</button></div>`).join('');
+
+const col = n => me.collection(n);
+const fail = e => alert('Error: ' + (e.code || e.message));
+
+const saveProfile = () => {
+  if (!me || !currentUser) return;
+  me.set({
+    name: $('name').value.trim(),
+    dept: $('dept').value.trim(),
+    month: $('month').value,
+    email: currentUser.email
+  }, { merge: true }).catch(fail);
+};
+
+function getActiveList() {
+  if (!isAdmin || $('adminMode').value === 'mine') {
+    return [...myList].sort((a, b) => a.date.localeCompare(b.date));
+  }
+  const emp = $('empFilter').value;
+  const mon = $('adminMonth').value;
+  return allList
+    .filter(e => (emp === 'ALL' || e.uid === emp) && (!mon || (e.date && e.date.startsWith(mon))))
+    .sort((a, b) => a.date.localeCompare(b.date));
 }
-function reset(){
-  editId=null;imgs=[];thumbs();
-  ['detail','billno','amount','files'].forEach(i=>$(i).value='');
-  $('formTitle').textContent=$('save').textContent='Add expense';
+
+function render() {
+  const adminAllView = isAdmin && $('adminMode').value === 'all';
+  const activeList = getActiveList();
+
+  // Toggle admin vs personal UI
+  $('profileBox').hidden = adminAllView;
+  $('entryBox').hidden = adminAllView;
+  $('empFilterBox').hidden = !adminAllView;
+  $('monthFilterBox').hidden = !adminAllView;
+  $('clear').hidden = adminAllView;
+
+  document.querySelectorAll('.empCol').forEach(el => el.hidden = !adminAllView);
+  document.querySelectorAll('.actionCol').forEach(el => el.hidden = adminAllView);
+  $('totalColSpan').colSpan = adminAllView ? 7 : 6;
+
+  $('rows').innerHTML = activeList.map((e, i) => {
+    const empLabel = adminAllView
+      ? `<td class="empCol"><b>${esc(e.empName || 'Unknown')}</b><br><small>${esc(e.empDept || '')}</small></td>`
+      : '';
+    const actionCell = adminAllView
+      ? ''
+      : `<td class="noprint actionCol"><button class="alt" data-edit="${e.id}">Edit</button><button class="del" data-del="${e.id}">Delete</button></td>`;
+    return `<tr>
+      <td>${i + 1}</td>
+      <td>${code(i + 1)}</td>
+      ${empLabel}
+      <td>${dmy(e.date)}</td>
+      <td>${esc(e.cat)}</td>
+      <td>${esc(e.detail)}</td>
+      <td>${esc(e.billno)}</td>
+      <td class="num">${money(e.amount)}</td>
+      <td>${e.imgs && e.imgs.length ? 'Attached (' + e.imgs.length + ')' : 'No bill'}</td>
+      ${actionCell}
+    </tr>`;
+  }).join('') || `<tr><td colspan="${adminAllView ? 9 : 9}">No expenses found.</td></tr>`;
+
+  $('total').textContent = money(activeList.reduce((s, e) => s + Number(e.amount || 0), 0));
+
+  if (adminAllView) {
+    const empText = $('empFilter').value === 'ALL' ? 'All Employees' : ($('empFilter').selectedOptions[0]?.text || '');
+    const monText = $('adminMonth').value ? dmy($('adminMonth').value) : 'All Months';
+    $('info').textContent = `Admin Report | Employee: ${empText} | Month: ${monText}`;
+  } else {
+    $('info').textContent = `Name: ${$('name').value}   |   Department: ${$('dept').value}   |   Month: ${dmy($('month').value)}`;
+  }
+
+  const withImg = activeList.map((e, i) => [e, i + 1]).filter(([e]) => e.imgs && e.imgs.length);
+  $('bills').className = withImg.length ? 'has' : '';
+  $('bills').innerHTML = '<h2>Bill copies</h2>' + withImg.map(([e, n]) => {
+    const whoStr = adminAllView ? ` [${esc(e.empName || '')}]` : '';
+    return `<div class="bill"><p>S.No ${n} | ${code(n)}${whoStr} | ${dmy(e.date)} – ${esc(e.detail)} – ₹${money(e.amount)}</p>${e.imgs.map(id => pics[id] ? `<img src="${pics[id]}" alt="Bill ${code(n)}">` : '').join('')}</div>`;
+  }).join('');
 }
-function shrink(file){
-  return new Promise((ok,no)=>{
-    const url=URL.createObjectURL(file),im=new Image();
-    im.onload=()=>{
-      const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');
-      c.width=im.width*k;c.height=im.height*k;
-      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
-      x.drawImage(im,0,0,c.width,c.height);
+
+function thumbs() {
+  $('thumbs').innerHTML = imgs.map((p, i) => `<div><img src="${p.src}" alt="Bill"><button type="button" class="del" data-img="${i}">Remove</button></div>`).join('');
+}
+
+function reset() {
+  editId = null;
+  imgs = [];
+  thumbs();
+  ['detail', 'billno', 'amount', 'files'].forEach(i => $(i).value = '');
+  $('formTitle').textContent = $('save').textContent = 'Add expense';
+}
+
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = im.width * k;
+      c.height = im.height * k;
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff';
+      x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(im, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      let q=.85,out=c.toDataURL('image/jpeg',q);
-      while(out.length>900000&&q>.3)out=c.toDataURL('image/jpeg',q-=.1);
-      out.length>900000?no():ok(out);
+      let q = .85, out = c.toDataURL('image/jpeg', q);
+      while (out.length > 900000 && q > .3) out = c.toDataURL('image/jpeg', q -= .1);
+      out.length > 900000 ? no() : ok(out);
     };
-    im.onerror=no;im.src=url;
+    im.onerror = no;
+    im.src = url;
   });
 }
-$('files').onchange=async ev=>{
-  busy++;$('save').disabled=true;
-  for(const f of [...ev.target.files]){
-    if(imgs.length>=5){alert('Only 5 photos for one expense.');break}
-    try{imgs.push({id:col('images').doc().id,src:await shrink(f)})}catch{alert(f.name+' cannot be opened. Use JPG or PNG.')}
-  }
-  ev.target.value='';thumbs();
-  if(!--busy)$('save').disabled=false;
-};
-$('thumbs').onclick=e=>{const i=e.target.dataset.img;if(i!==undefined){imgs.splice(i,1);thumbs()}};
-$('save').onclick=async()=>{
-  const date=$('date').value,detail=$('detail').value.trim(),amount=parseFloat($('amount').value);
-  if(!date||!detail||!(amount>=0))return alert('Enter date, detail and amount.');
-  const id=editId||col('expenses').doc().id,old=list.find(x=>x.id===id);
-  const e={id,date,cat:$('cat').value,detail,billno:$('billno').value.trim(),amount,imgs:imgs.map(p=>p.id)};
-  const batch=db.batch();
-  batch.set(col('expenses').doc(id),e);
-  imgs.filter(p=>!pics[p.id]).forEach(p=>batch.set(col('images').doc(p.id),{data:p.src}));
-  (old?old.imgs:[]).filter(i=>!e.imgs.includes(i)).forEach(i=>batch.delete(col('images').doc(i)));
-  $('save').disabled=true;
-  try{
-    await batch.commit();
-    imgs.forEach(p=>pics[p.id]=p.src);
-    list=list.filter(x=>x.id!==id).concat(e);
-    reset();render();
-  }catch(err){fail(err)}
-  $('save').disabled=false;
-};
-async function remove(items){
-  for(const e of items){
-    const batch=db.batch();
-    batch.delete(col('expenses').doc(e.id));
-    e.imgs.forEach(i=>batch.delete(col('images').doc(i)));
-    await batch.commit();
-    list=list.filter(x=>x.id!==e.id);
-  }
-}
-$('cancel').onclick=reset;
-$('rows').onclick=ev=>{
-  const {edit,del}=ev.target.dataset;
-  if(del){
-    if(ev.target.textContent!=='Sure?'){ev.target.textContent='Sure?';return}
-    remove(list.filter(e=>e.id===del)).then(()=>{if(editId===del)reset();render()}).catch(fail);
-  }
-  if(edit){
-    const e=list.find(x=>x.id===edit);
-    editId=e.id;imgs=e.imgs.map(id=>({id,src:pics[id]}));
-    ['date','cat','detail','billno','amount'].forEach(k=>$(k).value=e[k]);
-    $('formTitle').textContent=$('save').textContent='Update expense';
-    thumbs();$('formTitle').scrollIntoView();
-  }
-};
-$('clear').onclick=()=>{
-  if(!armed){armed=true;$('clear').textContent='Sure? Click again';setTimeout(()=>{armed=false;$('clear').textContent='Delete all'},3000);return}
-  remove([...list]).then(()=>{reset();render()}).catch(fail);
-};
-$('print').onclick=()=>window.print();
-async function excel(){
-  const wb=new ExcelJS.Workbook();
-  const setup={paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0};
-  const box={style:'thin'},border={top:box,left:box,bottom:box,right:box};
-  const ws=wb.addWorksheet('Expenses',{pageSetup:{...setup}});
-  ws.columns=[7,11,12,15,34,12,14,15].map(width=>({width}));
-  ws.addRow(['Office Expense Report']).font={bold:true,size:16};
-  ws.addRow([`Name: ${$('name').value}   Department: ${$('dept').value}   Month: ${$('month').value}`]);
-  ws.addRow([]);
-  const line=(values,bold)=>{
-    const row=ws.addRow(values);
-    row.eachCell({includeEmpty:true},c=>{c.border=border;c.alignment={vertical:'top',wrapText:true};if(bold)c.font={bold:true}});
-    row.getCell(7).numFmt='#,##0.00';
-  };
-  line(['S.No','Code','Date','Category','Detail','Bill no','Amount (₹)','Bill'],true);
-  list.forEach((e,i)=>line([i+1,code(i+1),dmy(e.date),e.cat,e.detail,e.billno,e.amount,e.imgs.length?'Attached ('+e.imgs.length+')':'No bill']));
-  const total=list.reduce((t,e)=>t+e.amount,0),last=4+list.length;
-  line(['','','','','','Total',list.length?{formula:`SUM(G5:G${last})`,result:total}:0,''],true);
-  ws.addRow([]);ws.addRow([]);
-  ws.addRow(['Prepared by','','','Checked by','','','Approved by']);
 
-  const bs=wb.addWorksheet('Bills',{pageSetup:{...setup}});
-  bs.getColumn(1).width=90;
-  let row=1,used=0;
-  for(const [i,e] of list.entries()){
-    for(const [k,id] of e.imgs.entries()){
-      if(!pics[id])continue;
-      const im=new Image();im.src=pics[id];await im.decode();
-      const f=Math.min(1,600/im.width,420/im.height),w=Math.round(im.width*f),h=Math.round(im.height*f);
-      const rows=Math.ceil(h/20)+2;
-      if(used&&used+rows>48){bs.getRow(row-1).addPageBreak();used=0}
-      const head=bs.getCell(row,1);
-      head.value=`S.No ${i+1} | ${code(i+1)} | ${dmy(e.date)} | ${e.detail} | ₹${money(e.amount)} | Photo ${k+1} of ${e.imgs.length}`;
-      head.font={bold:true};head.border=border;
-      for(let r=row;r<row+rows;r++)bs.getRow(r).height=15;
-      bs.addImage(wb.addImage({base64:pics[id],extension:'jpeg'}),{tl:{col:0,row:row},ext:{width:w,height:h}});
-      row+=rows;used+=rows;
+$('files').onchange = async ev => {
+  busy++;
+  $('save').disabled = true;
+  for (const f of [...ev.target.files]) {
+    if (imgs.length >= 5) {
+      alert('Only 5 photos allowed for one expense.');
+      break;
+    }
+    try {
+      imgs.push({ id: col('images').doc().id, src: await shrink(f) });
+    } catch {
+      alert(f.name + ' cannot be opened. Use JPG or PNG.');
     }
   }
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
-  a.download='expense-'+($('month').value||'report')+'.xlsx';a.click();
-}
-$('xlsx').onclick=()=>excel().catch(()=>alert('Excel download failed. Check your internet and reload.'));
-['name','dept','month'].forEach(i=>$(i).onchange=()=>{render();saveProfile()});
-$('date').valueAsDate=new Date();
-const say=m=>$('msg').textContent=m;
-let registering=false,regMode=false,working=false;
-function mode(reg){
-  regMode=reg;
-  document.querySelectorAll('.reg').forEach(x=>x.hidden=!reg);
-  $('authTitle').textContent=reg?'Register':'Login';
-  $('signin').textContent=reg?'Register':'Login';
-  $('signup').textContent=reg?'Back to login':'New account';
-  $('forgot').hidden=reg;
-  $('pass').value=$('pass2').value='';say('');
-}
-const errors={
-  'auth/invalid-credential':'Wrong email or password.',
-  'auth/invalid-email':'Enter a valid email.',
-  'auth/missing-password':'Enter your password.',
-  'auth/weak-password':'Password must be at least 6 characters.',
-  'auth/email-already-in-use':'This email is already registered. Please login.',
-  'auth/admin-restricted-operation':'Registration is closed. Ask your admin.',
-  'auth/network-request-failed':'Check your internet connection.'
+  ev.target.value = '';
+  thumbs();
+  if (!--busy) $('save').disabled = false;
 };
-async function go(reset){
-  if(!auth)return say('Cannot connect. Check your internet.');
-  if(working)return;
-  const email=$('user').value.trim(),pass=$('pass').value,name=$('rname').value.trim(),dept=$('rdept').value.trim();
-  if(!email)return say('Enter your email.');
-  if(!reset&&regMode){
-    if(!name||!dept)return say('Enter your name and department.');
-    if(pass!==$('pass2').value)return say('Passwords do not match.');
+
+$('thumbs').onclick = e => {
+  const i = e.target.dataset.img;
+  if (i !== undefined) {
+    imgs.splice(i, 1);
+    thumbs();
   }
-  working=true;say('Please wait...');
-  try{
-    if(reset){await auth.sendPasswordResetEmail(email);say('If this email is registered, you will get a reset link.')}
-    else{
-      await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
-      if(regMode){
-        registering=true;
-        const {user}=await auth.createUserWithEmailAndPassword(email,pass);
-        let saved=true;
-        await db.collection('users').doc(user.uid).set({name,dept,month:''}).catch(()=>saved=false);
-        await auth.signOut();
-        registering=false;mode(false);
-        say(saved?'Account created. Please login.':'Account created, but name was not saved. Login and type it again.');
-      }else await auth.signInWithEmailAndPassword(email,pass);
-    }
-  }catch(e){registering=false;say(errors[e.code]||'Something went wrong: '+e.code)}
-  working=false;
+};
+
+$('save').onclick = async () => {
+  const date = $('date').value, detail = $('detail').value.trim(), amount = parseFloat($('amount').value);
+  if (!date || !detail || !(amount >= 0)) return alert('Enter date, detail and amount.');
+  const id = editId || col('expenses').doc().id, old = myList.find(x => x.id === id);
+  const e = {
+    id,
+    uid: currentUser.uid,
+    date,
+    cat: $('cat').value,
+    detail,
+    billno: $('billno').value.trim(),
+    amount,
+    imgs: imgs.map(p => p.id)
+  };
+  const batch = db.batch();
+  batch.set(col('expenses').doc(id), e);
+  imgs.filter(p => !pics[p.id]).forEach(p => batch.set(col('images').doc(p.id), { data: p.src }));
+  (old ? old.imgs : []).filter(i => !e.imgs.includes(i)).forEach(i => batch.delete(col('images').doc(i)));
+  $('save').disabled = true;
+  try {
+    await batch.commit();
+    imgs.forEach(p => pics[p.id] = p.src);
+    myList = myList.filter(x => x.id !== id).concat(e);
+    if (isAdmin) await loadAllAdminData();
+    reset();
+    render();
+  } catch (err) {
+    fail(err);
+  }
+  $('save').disabled = false;
+};
+
+async function remove(items) {
+  for (const e of items) {
+    const batch = db.batch();
+    batch.delete(col('expenses').doc(e.id));
+    (e.imgs || []).forEach(i => batch.delete(col('images').doc(i)));
+    await batch.commit();
+    myList = myList.filter(x => x.id !== e.id);
+  }
+  if (isAdmin) await loadAllAdminData();
 }
-$('signin').onclick=()=>go();
-$('signup').onclick=()=>mode(!regMode);
-$('forgot').onclick=()=>go(true);
-$('pass').onkeydown=$('pass2').onkeydown=e=>{if(e.key==='Enter')go()};
-const logout=()=>auth.signOut().then(()=>location.reload());
-$('logout').onclick=logout;
-let idle;
-['click','keydown','input'].forEach(n=>addEventListener(n,()=>{clearTimeout(idle);if(me)idle=setTimeout(logout,600000)}));
-if(auth)auth.onAuthStateChanged(async u=>{
-  if(!u||registering)return;
-  me=db.collection('users').doc(u.uid);
-  try{
-    const [p,ex,im]=await Promise.all([me.get(),col('expenses').get(),col('images').get()]);
-    const d=p.data()||{};
-    ['name','dept','month'].forEach(i=>$(i).value=d[i]||'');
-    list=ex.docs.map(x=>x.data());
-    im.docs.forEach(x=>pics[x.id]=x.data().data);
-  }catch(e){me=null;return say('Could not load your data: '+e.code)}
-  $('who').textContent='Login: '+u.email;
-  $('pass').value='';say('');
-  $('login').hidden=true;document.querySelector('main').hidden=false;
-  render();
+
+$('cancel').onclick = reset;
+
+$('rows').onclick = ev => {
+  const { edit, del } = ev.target.dataset;
+  if (del) {
+    if (ev.target.textContent !== 'Sure?') {
+      ev.target.textContent = 'Sure?';
+      return;
+    }
+    remove(myList.filter(e => e.id === del)).then(() => {
+      if (editId === del) reset();
+      render();
+    }).catch(fail);
+  }
+  if (edit) {
+    const e = myList.find(x => x.id === edit);
+    if (!e) return;
+    editId = e.id;
+    imgs = (e.imgs || []).filter(id => pics[id]).map(id => ({ id, src: pics[id] }));
+    ['date', 'cat', 'detail', 'billno', 'amount'].forEach(k => $(k).value = e[k]);
+    $('formTitle').textContent = $('save').textContent = 'Update expense';
+    thumbs();
+    $('formTitle').scrollIntoView();
+  }
+};
+
+$('clear').onclick = () => {
+  if (!armed) {
+    armed = true;
+    $('clear').textContent = 'Sure? Click again';
+    setTimeout(() => {
+      armed = false;
+      $('clear').textContent = 'Delete all';
+    }, 3000);
+    return;
+  }
+  remove([...myList]).then(() => {
+    reset();
+    render();
+  }).catch(fail);
+};
+
+$('print').onclick = () => window.print();
+
+async function excel() {
+  const adminAllView = isAdmin && $('adminMode').value === 'all';
+  const activeList = getActiveList();
+  const wb = new ExcelJS.Workbook();
+  const setup = { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
+  const box = { style: 'thin' }, border = { top: box, left: box, bottom: box, right: box };
+  const ws = wb.addWorksheet('Expenses', { pageSetup: { ...setup } });
+
+  if (adminAllView) {
+    ws.columns = [7, 11, 22, 12, 15, 32, 12, 14, 15].map(width => ({ width }));
+    ws.addRow(['Office Expense Report (Admin Consolidated)']).font = { bold: true, size: 16 };
+    const empText = $('empFilter').value === 'ALL' ? 'All Employees' : ($('empFilter').selectedOptions[0]?.text || '');
+    ws.addRow([`Filter: ${empText}   |   Month: ${$('adminMonth').value || 'All'}`]);
+    ws.addRow([]);
+    const line = (values, bold) => {
+      const row = ws.addRow(values);
+      row.eachCell({ includeEmpty: true }, c => {
+        c.border = border;
+        c.alignment = { vertical: 'top', wrapText: true };
+        if (bold) c.font = { bold: true };
+      });
+      row.getCell(8).numFmt = '#,##0.00';
+    };
+    line(['S.No', 'Code', 'Employee', 'Date', 'Category', 'Detail', 'Bill no', 'Amount (₹)', 'Bill'], true);
+    activeList.forEach((e, i) => line([
+      i + 1,
+      code(i + 1),
+      `${e.empName || ''} (${e.empDept || ''})`,
+      dmy(e.date),
+      e.cat,
+      e.detail,
+      e.billno,
+      Number(e.amount || 0),
+      e.imgs && e.imgs.length ? 'Attached (' + e.imgs.length + ')' : 'No bill'
+    ]));
+    const total = activeList.reduce((t, e) => t + Number(e.amount || 0), 0), last = 4 + activeList.length;
+    line(['', '', '', '', '', '', 'Total', activeList.length ? { formula: `SUM(H5:H${last})`, result: total } : 0, ''], true);
+  } else {
+    ws.columns = [7, 11, 12, 15, 34, 12, 14, 15].map(width => ({ width }));
+    ws.addRow(['Office Expense Report']).font = { bold: true, size: 16 };
+    ws.addRow([`Name: ${$('name').value}   Department: ${$('dept').value}   Month: ${$('month').value}`]);
+    ws.addRow([]);
+    const line = (values, bold) => {
+      const row = ws.addRow(values);
+      row.eachCell({ includeEmpty: true }, c => {
+        c.border = border;
+        c.alignment = { vertical: 'top', wrapText: true };
+        if (bold) c.font = { bold: true };
+      });
+      row.getCell(7).numFmt = '#,##0.00';
+    };
+    line(['S.No', 'Code', 'Date', 'Category', 'Detail', 'Bill no', 'Amount (₹)', 'Bill'], true);
+    activeList.forEach((e, i) => line([
+      i + 1,
+      code(i + 1),
+      dmy(e.date),
+      e.cat,
+      e.detail,
+      e.billno,
+      Number(e.amount || 0),
+      e.imgs && e.imgs.length ? 'Attached (' + e.imgs.length + ')' : 'No bill'
+    ]));
+    const total = activeList.reduce((t, e) => t + Number(e.amount || 0), 0), last = 4 + activeList.length;
+    line(['', '', '', '', '', 'Total', activeList.length ? { formula: `SUM(G5:G${last})`, result: total } : 0, ''], true);
+  }
+
+  ws.addRow([]);
+  ws.addRow([]);
+  ws.addRow(['Prepared by', '', '', 'Checked by', '', '', 'Approved by']);
+
+  const bs = wb.addWorksheet('Bills', { pageSetup: { ...setup } });
+  bs.getColumn(1).width = 90;
+  let row = 1, used = 0;
+  for (const [i, e] of activeList.entries()) {
+    for (const [k, id] of (e.imgs || []).entries()) {
+      if (!pics[id]) continue;
+      try {
+        const im = new Image();
+        im.src = pics[id];
+        await im.decode();
+        const f = Math.min(1, 600 / im.width, 420 / im.height), w = Math.round(im.width * f), h = Math.round(im.height * f);
+        const rows = Math.ceil(h / 20) + 2;
+        if (used && used + rows > 48) {
+          bs.getRow(row - 1).addPageBreak();
+          used = 0;
+        }
+        const head = bs.getCell(row, 1);
+        const empPrefix = adminAllView ? `${e.empName || ''} | ` : '';
+        head.value = `S.No ${i + 1} | ${code(i + 1)} | ${empPrefix}${dmy(e.date)} | ${e.detail} | ₹${money(e.amount)} | Photo ${k + 1} of ${e.imgs.length}`;
+        head.font = { bold: true };
+        head.border = border;
+        for (let r = row; r < row + rows; r++) bs.getRow(r).height = 15;
+        bs.addImage(wb.addImage({ base64: pics[id], extension: 'jpeg' }), { tl: { col: 0, row: row }, ext: { width: w, height: h } });
+        row += rows;
+        used += rows;
+      } catch (imgErr) {
+        console.warn('Skipping corrupt image in Excel:', imgErr);
+      }
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = (adminAllView ? 'all-employees-expense-' : 'expense-') + ($('adminMonth').value || $('month').value || 'report') + '.xlsx';
+  a.click();
+}
+
+$('xlsx').onclick = () => excel().catch(e => {
+  console.error(e);
+  alert('Excel download failed. Check your internet and reload.');
 });
+
+['name', 'dept', 'month'].forEach(i => $(i).onchange = () => {
+  render();
+  saveProfile();
+});
+
+$('date').valueAsDate = new Date();
+
+// Admin Data Loader
+async function loadAllAdminData() {
+  if (!isAdmin) return;
+  $('adminStatus').textContent = 'Loading all employee records...';
+  try {
+    const usersSnap = await db.collection('users').get();
+    allUsers = {};
+    const empSelect = $('empFilter');
+    const prevVal = empSelect.value;
+    empSelect.innerHTML = '<option value="ALL">All Employees</option>';
+
+    usersSnap.forEach(doc => {
+      const uData = doc.data() || {};
+      allUsers[doc.id] = uData;
+      const opt = document.createElement('option');
+      opt.value = doc.id;
+      opt.textContent = `${uData.name || uData.email || doc.id} (${uData.dept || 'No Dept'})`;
+      empSelect.appendChild(opt);
+    });
+    if ([...empSelect.options].some(o => o.value === prevVal)) empSelect.value = prevVal;
+
+    const expSnap = await db.collectionGroup('expenses').get();
+    const tempAll = [];
+    expSnap.forEach(doc => {
+      const uid = doc.ref.parent.parent ? doc.ref.parent.parent.id : '';
+      const uInfo = allUsers[uid] || {};
+      tempAll.push({
+        ...doc.data(),
+        uid,
+        empName: uInfo.name || uInfo.email || 'Unknown',
+        empDept: uInfo.dept || ''
+      });
+    });
+    allList = tempAll;
+
+    // Load missing images across all users
+    const imgSnap = await db.collectionGroup('images').get();
+    imgSnap.forEach(doc => {
+      if (doc.data() && doc.data().data) {
+        pics[doc.id] = doc.data().data;
+      }
+    });
+
+    $('adminStatus').textContent = `Loaded ${usersSnap.size} employees & ${allList.length} expenses.`;
+  } catch (e) {
+    console.error(e);
+    $('adminStatus').textContent = 'Admin load error: ' + (e.message || e.code);
+  }
+}
+
+$('adminMode').onchange = render;
+$('empFilter').onchange = render;
+$('adminMonth').onchange = render;
+$('refreshAdmin').onclick = async () => {
+  await loadAllAdminData();
+  render();
+};
+
+// Auth Handling
+const say = (m, ok = false) => {
+  $('msg').className = ok ? 'ok' : '';
+  $('msg').textContent = m;
+};
+
+let registering = false, regMode = false, working = false;
+
+function mode(reg) {
+  regMode = reg;
+  document.querySelectorAll('.reg').forEach(x => x.hidden = !reg);
+  $('authTitle').textContent = reg ? 'Create New Account' : 'Login';
+  $('signin').textContent = reg ? 'Register' : 'Login';
+  $('signup').textContent = reg ? 'Back to login' : 'New account';
+  $('forgot').hidden = reg;
+  $('pass').value = $('pass2').value = '';
+  say('');
+}
+
+const errors = {
+  'auth/invalid-credential': 'Wrong email or password.',
+  'auth/user-not-found': 'No account found with this email.',
+  'auth/wrong-password': 'Wrong password.',
+  'auth/invalid-email': 'Enter a valid email address.',
+  'auth/missing-password': 'Enter your password.',
+  'auth/weak-password': 'Password must be at least 6 characters.',
+  'auth/email-already-in-use': 'This email is already registered. Please login.',
+  'auth/operation-not-allowed': 'Email/Password sign-up is disabled in Firebase Console. Enable it in Authentication -> Sign-in method.',
+  'auth/admin-restricted-operation': 'Registration is closed in Firebase Console.',
+  'auth/network-request-failed': 'Check your internet connection.'
+};
+
+async function go(reset) {
+  if (!auth) return say('Cannot connect to Firebase. Check your internet.');
+  if (working) return;
+
+  const email = $('user').value.trim();
+  const pass = $('pass').value;
+  const name = $('rname').value.trim();
+  const dept = $('rdept').value.trim();
+
+  if (!email) return say('Enter your email.');
+
+  if (!reset && regMode) {
+    if (!name || !dept) return say('Enter your full name and department.');
+    if (pass.length < 6) return say('Password must be at least 6 characters.');
+    if (pass !== $('pass2').value) return say('Passwords do not match.');
+  }
+
+  working = true;
+  $('signin').disabled = true;
+  say('Please wait...', true);
+
+  try {
+    if (reset) {
+      await auth.sendPasswordResetEmail(email);
+      say('If this email is registered, a password reset link has been sent.', true);
+    } else {
+      await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+      if (regMode) {
+        registering = true;
+        const cred = await auth.createUserWithEmailAndPassword(email, pass);
+        let saved = true;
+        try {
+          await db.collection('users').doc(cred.user.uid).set({
+            name,
+            dept,
+            email,
+            month: new Date().toISOString().slice(0, 7)
+          });
+        } catch (dbErr) {
+          console.error(dbErr);
+          saved = false;
+        }
+        await auth.signOut();
+        registering = false;
+        mode(false);
+        $('user').value = email;
+        say(
+          saved
+            ? 'Account created successfully! Enter your password to login.'
+            : 'Account created! Please login and update your Name/Department.',
+          true
+        );
+      } else {
+        await auth.signInWithEmailAndPassword(email, pass);
+      }
+    }
+  } catch (e) {
+    registering = false;
+    console.error(e);
+    say(errors[e.code] || ('Error: ' + e.message));
+  }
+  working = false;
+  $('signin').disabled = false;
+}
+
+$('signin').onclick = () => go();
+$('signup').onclick = () => mode(!regMode);
+$('forgot').onclick = () => go(true);
+$('pass').onkeydown = $('pass2').onkeydown = e => {
+  if (e.key === 'Enter') go();
+};
+
+const logout = () => auth.signOut().then(() => location.reload());
+$('logout').onclick = logout;
+
+let idle;
+['click', 'keydown', 'input'].forEach(n => addEventListener(n, () => {
+  clearTimeout(idle);
+  if (me) idle = setTimeout(logout, 600000);
+}));
+
+if (auth) {
+  auth.onAuthStateChanged(async u => {
+    if (!u || registering) return;
+    currentUser = u;
+    isAdmin = (u.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    me = db.collection('users').doc(u.uid);
+
+    try {
+      const [p, ex, im] = await Promise.all([
+        me.get(),
+        col('expenses').get(),
+        col('images').get()
+      ]);
+      const d = p.data() || {};
+      ['name', 'dept', 'month'].forEach(i => $(i).value = d[i] || '');
+      myList = ex.docs.map(x => ({ ...x.data(), uid: u.uid }));
+      im.docs.forEach(x => {
+        if (x.data() && x.data().data) pics[x.id] = x.data().data;
+      });
+
+      // Ensure user doc exists for admin directory
+      if (!p.exists) {
+        await me.set({ name: '', dept: '', month: '', email: u.email }, { merge: true });
+      }
+    } catch (e) {
+      me = null;
+      return say('Could not load your data: ' + (e.message || e.code));
+    }
+
+    $('who').textContent = 'Login: ' + u.email;
+    $('adminBadge').hidden = !isAdmin;
+    $('adminPanel').hidden = !isAdmin;
+
+    if (isAdmin) {
+      await loadAllAdminData();
+    }
+
+    $('pass').value = '';
+    say('');
+    $('login').hidden = true;
+    document.querySelector('main').hidden = false;
+    render();
+  });
+}
 </script>
 </body>
 </html>

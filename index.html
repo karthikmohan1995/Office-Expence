@@ -217,6 +217,18 @@ input,select{
   color:var(--ink);
   transition:border-color 0.15s, box-shadow 0.15s;
 }
+input[type="date"]{
+  cursor:pointer;
+  position:relative;
+}
+input[type="date"]::-webkit-calendar-picker-indicator{
+  cursor:pointer;
+  opacity:0.85;
+  padding:2px;
+}
+html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator{
+  filter:invert(1);
+}
 input:focus,select:focus{
   outline:none;
   border-color:var(--main);
@@ -319,17 +331,35 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
 #bills,.printonly{display:none}
 [hidden]{display:none!important}
 
+/* Print Header Styling */
 .print-header{
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   justify-content:space-between;
   border-bottom:2px solid #1e293b;
   padding-bottom:10px;
   margin-bottom:12px;
+  gap:16px;
+}
+.print-title-block{
+  text-align:right;
+}
+.print-main-title{
+  font-size:16px;
+  font-weight:800;
+  color:#0f172a;
+  margin:0 0 4px 0;
+  letter-spacing:0.4px;
+}
+.print-sub-info{
+  font-size:15px;
+  font-weight:700;
+  color:#1e293b;
+  margin:0;
 }
 .print-settle-box{
   margin-top:12px;
-  padding:10px 14px;
+  padding:9px 12px;
   border:1px solid #475569;
   background:#f8fafc;
   display:flex;
@@ -337,27 +367,49 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
   flex-wrap:wrap;
   gap:10px;
   font-weight:700;
-  font-size:12px;
+  font-size:11.5px;
 }
-@page{size:A4;margin:11mm}
+
+/* Remove Browser Default Date/Time/Title Header & Footer on Print */
+@page{
+  size:A4 portrait;
+  margin:0;
+}
 @media print{
-  #login,.app-bar,.nav-wrap{display:none!important}
+  #login,.app-bar,.nav-wrap,.noprint{display:none!important}
   .printonly:not([hidden]){display:block!important}
-  body{background:#fff!important;color:#000!important;padding:0;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .noprint{display:none!important}
-  .card{background:#fff!important;border:0;padding:0;box-shadow:none}
-  .scroll{border:1px solid #64748b;border-radius:0}
-  table{background:#fff!important;color:#000!important}
-  th,td{border:1px solid #94a3b8;padding:6px 8px;color:#000!important;background:#fff!important}
-  th,tfoot td{background:#e2e8f0!important}
+  html,body{
+    background:#fff!important;
+    color:#000!important;
+    margin:0!important;
+    padding:12mm!important;
+    font-size:10.5px!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  main{max-width:100%!important;margin:0!important;padding:0!important}
+  .card{background:#fff!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+  .scroll{overflow:visible!important;border:1px solid #475569;border-radius:0}
+  table{width:100%!important;table-layout:auto;background:#fff!important;color:#000!important}
+  th,td{
+    border:1px solid #64748b!important;
+    padding:5px 6px!important;
+    color:#000!important;
+    background:#fff!important;
+    font-size:10px!important;
+    word-break:break-word;
+  }
+  th,tfoot td{background:#e2e8f0!important;font-weight:700!important}
+  .num{white-space:nowrap!important}
+  .pill{border:0!important;padding:0!important;background:transparent!important;color:#000!important;font-weight:600!important}
   thead{display:table-header-group}
   tfoot{display:table-row-group}
   tr{break-inside:avoid}
-  .sign{display:flex;justify-content:space-between;margin-top:45px;font-weight:700}
-  #bills.has{display:block;break-before:page}
-  .bill{break-inside:avoid;border:1px solid #64748b;padding:10px;margin-bottom:12px}
-  .bill p{margin:0 0 8px;font-weight:700}
-  .bill img{max-width:100%;max-height:110mm;margin:0 8px 8px 0;vertical-align:top}
+  .sign{display:flex;justify-content:space-between;margin-top:42px;font-weight:700;font-size:11px}
+  #bills.has{display:block;break-before:page;padding-top:4mm}
+  .bill{break-inside:avoid;border:1px solid #64748b;padding:8px;margin-bottom:10px}
+  .bill p{margin:0 0 6px;font-weight:700;font-size:11px}
+  .bill img{max-width:100%;max-height:110mm;margin:0 6px 6px 0;vertical-align:top}
 }
 </style>
 </head>
@@ -521,14 +573,13 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
         </div>
       </div>
 
-      <!-- STEP 1: TRIP MANAGEMENT & SELECTION (Shown in Personal / Entry Mode) -->
+      <!-- STEP 1: TRIP MANAGEMENT & SELECTION -->
       <div id="tripManagerBox" class="card trip-card noprint">
         <h2>
           <span>Step 1: Select or Create Official Trip</span>
           <button type="button" class="alt" id="toggleNewTripBtn">+ New Trip</button>
         </h2>
 
-        <!-- Employee Info & Active Trip Selector -->
         <div class="grid">
           <label>Employee Name<input id="name" readonly></label>
           <label>Department<input id="dept" readonly></label>
@@ -540,19 +591,17 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
           </label>
         </div>
 
-        <!-- Edit / Delete Selected Trip Controls -->
         <div class="bar" id="tripActionRow" style="margin-top:10px">
           <span id="activeTripMeta" style="font-size:12.5px;color:var(--muted);font-weight:600"></span>
           <button type="button" class="alt" id="editTripBtn" style="padding:5px 12px;font-size:12px" hidden>Edit Trip Details</button>
           <button type="button" class="del" id="delTripBtn" style="padding:5px 12px;font-size:12px" hidden>Delete Trip</button>
         </div>
 
-        <!-- Collapsible Create / Edit Trip Form -->
         <div id="tripFormWrap" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)" hidden>
           <h2 id="tripFormHeading" style="font-size:14px;color:var(--main)">Create New Trip</h2>
           <div class="grid">
             <label>Trip Name / Purpose
-              <input id="tripName" placeholder="e.g. Madurai & Dindigul Audit">
+              <input id="tripName" placeholder="e.g. CBE / Madurai Audit">
             </label>
             <label>Trip Start Date
               <input id="tripStart" type="date">
@@ -613,7 +662,7 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
         </div>
       </div>
 
-      <!-- User Date-Range Filter Bar (for Non-Admin Personal Report View) -->
+      <!-- User Date-Range Filter Bar -->
       <div id="userDateFilterBox" class="card grid noprint">
         <label>Filter by Trip
           <select id="uTripFilter">
@@ -636,7 +685,7 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
         <div class="printonly">
           <div class="print-header">
             <div style="display:flex;align-items:center;gap:12px">
-              <svg width="190" height="40" viewBox="0 0 430 88" xmlns="http://www.w3.org/2000/svg">
+              <svg width="205" height="44" viewBox="0 0 430 88" xmlns="http://www.w3.org/2000/svg">
                 <g transform="translate(38,44)">
                   <circle cx="0" cy="0" r="28" fill="none" stroke="#555" stroke-width="5"/>
                   <path d="M0,-28 A28,28 0 1,1 -20,19" fill="none" stroke="#2e9e44" stroke-width="6"/>
@@ -648,11 +697,11 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
                 <text x="80" y="68" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="10.8" fill="#111" letter-spacing="3.2">FRICTION MANAGEMENT SOLUTIONS</text>
               </svg>
             </div>
-            <div style="text-align:right">
-              <strong style="font-size:15px">JBIPL - TRIP EXPENSE STATEMENT</strong>
+            <div class="print-title-block">
+              <div class="print-main-title">EXPENSE STATEMENT</div>
+              <div class="print-sub-info" id="info"></div>
             </div>
           </div>
-          <p id="info" style="margin:0 0 8px;font-weight:600"></p>
         </div>
 
         <div class="scroll">
@@ -664,7 +713,7 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
               <th class="empCol" hidden>Employee</th>
               <th>Trip</th>
               <th>Date</th>
-              <th>State / District</th>
+              <th class="noprint">State / District</th>
               <th>Category</th>
               <th>Detail</th>
               <th>Payment</th>
@@ -677,7 +726,7 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
           <tbody id="rows"></tbody>
           <tfoot>
             <tr>
-              <td id="totalColSpan" colspan="9">Total Expense</td>
+              <td id="totalColSpan" colspan="8">Total Expense</td>
               <td class="num" id="total">0.00</td>
               <td></td>
               <td class="noprint actionCol"></td>
@@ -703,7 +752,6 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
 
     <!-- ==================== TAB 2: REPORTS & ANALYTICS ==================== -->
     <section id="reportsTab" hidden>
-      <!-- Filters for Non-Admin Users on Reports Tab -->
       <div id="userReportFilter" class="card grid noprint">
         <label>Trip
           <select id="repUserTrip">
@@ -913,6 +961,17 @@ const money = n => Number(n || 0).toLocaleString('en-IN', {minimumFractionDigits
 const dmy = d => d ? d.split('-').reverse().join('-') : '';
 const code = n => 'EXP-' + String(n).padStart(3, '0');
 
+// Open Calendar Picker directly whenever user clicks any Date input or its label
+document.querySelectorAll('input[type="date"]').forEach(inp => {
+  const openCal = () => {
+    if (typeof inp.showPicker === 'function') {
+      try { inp.showPicker(); } catch (e) {}
+    }
+  };
+  inp.addEventListener('click', openCal);
+  inp.addEventListener('focus', openCal);
+});
+
 // Light / Dark Mode Theme Controller
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
@@ -1005,7 +1064,6 @@ function syncTripSelectors() {
     }
   }
 
-  // User Trip Filter Dropdowns (Expenses Tab & Reports Tab)
   ['uTripFilter', 'repUserTrip'].forEach(selId => {
     const el = $(selId);
     const prev = el.value;
@@ -1014,7 +1072,6 @@ function syncTripSelectors() {
     if ([...el.options].some(o => o.value === prev)) el.value = prev;
   });
 
-  // Admin Trip Filter Dropdown (Filtered by selected Employee if chosen)
   const adminTripEl = $('adminTripFilter');
   const prevAdminTrip = adminTripEl.value;
   const selEmp = $('empFilter').value;
@@ -1025,7 +1082,7 @@ function syncTripSelectors() {
   adminTripEl.innerHTML = '<option value="ALL">All Trips</option>' +
     visibleAdminTrips.map(t => {
       const empPrefix = selEmp === 'ALL' ? `${t.empName}: ` : '';
-      return `<option value="${esc(t.id)}">${esc(empPrefix + t.name)}</option>`;
+      return `<option value="${esc(t.id)}" data-tripname="${esc(t.name)}">${esc(empPrefix + t.name)}</option>`;
     }).join('');
   if ([...adminTripEl.options].some(o => o.value === prevAdminTrip)) adminTripEl.value = prevAdminTrip;
 
@@ -1049,7 +1106,6 @@ function updateActiveTripUI() {
   $('editTripBtn').hidden = false;
   $('delTripBtn').hidden = false;
 
-  // Auto-fill expense state/district/date defaults from selected trip when not editing an expense
   if (!editId) {
     if (trip.state) {
       $('state').value = trip.state;
@@ -1155,7 +1211,6 @@ $('delTripBtn').onclick = async () => {
 
 $('activeTripSelect').onchange = () => {
   updateActiveTripUI();
-  // Automatically filter table to the selected trip when user switches active trip
   $('uTripFilter').value = $('activeTripSelect').value || 'ALL';
   render();
 };
@@ -1267,8 +1322,7 @@ function getNextBillNo() {
   return 'BILL-' + String(maxNum + 1).padStart(3, '0');
 }
 
-// Compute Advance based on active filters (Trip / Employee / Date Range)
-function getFilteredAdvance(filteredExpenses) {
+function getFilteredAdvance() {
   const adminAllView = isAdmin && $('adminMode').value === 'all';
 
   if (adminAllView) {
@@ -1380,11 +1434,13 @@ function render() {
 
   document.querySelectorAll('.empCol').forEach(el => el.hidden = !adminAllView);
   document.querySelectorAll('.actionCol').forEach(el => el.hidden = adminAllView);
+  // Footer colspan excludes the noprint State/District column during print via CSS,
+  // and matches screen columns (S.No, Code, [Emp], Trip, Date, State/Dist, Cat, Detail, Payment, BillNo = 9 or 10)
   $('totalColSpan').colSpan = adminAllView ? 10 : 9;
 
   const totalAmt = activeList.reduce((s, e) => s + Number(e.amount || 0), 0);
   const totalBills = activeList.reduce((s, e) => s + (e.imgs ? e.imgs.length : 0), 0);
-  const advanceAmt = getFilteredAdvance(activeList);
+  const advanceAmt = getFilteredAdvance();
   const netDiff = totalAmt - advanceAmt;
   const subjectName = getSubjectNameForSettlement();
 
@@ -1453,7 +1509,7 @@ function render() {
       ${empLabel}
       <td>${tripLabel}</td>
       <td style="white-space:nowrap">${dmy(e.date)}</td>
-      <td>${locText}</td>
+      <td class="noprint">${locText}</td>
       <td>${esc(e.cat)}</td>
       <td>${esc(e.detail)}</td>
       <td><span class="pill pay">${esc(e.payMode || 'UPI')}</span></td>
@@ -1466,20 +1522,24 @@ function render() {
 
   $('total').textContent = money(totalAmt);
 
-  // Build Print Header Summary with Trip & Date Range
+  // Print Header Right-Side Sub-info: "Employee: Karthik M (EDP) | Trip: CBE"
   if (adminAllView) {
     const empText = $('empFilter').value === 'ALL' ? 'All Employees' : ($('empFilter').selectedOptions[0]?.text || '');
-    const tripText = $('adminTripFilter').value !== 'ALL' ? ` | Trip: ${$('adminTripFilter').selectedOptions[0]?.text || ''}` : '';
-    const dFrom = $('adminFromDate').value ? dmy($('adminFromDate').value) : 'Start';
-    const dTo = $('adminToDate').value ? dmy($('adminToDate').value) : 'Present';
-    const dateRangeStr = ($('adminFromDate').value || $('adminToDate').value) ? ` | Period: ${dFrom} to ${dTo}` : '';
-    $('info').textContent = `Employee: ${empText}${tripText}${dateRangeStr}`;
+    const tripOpt = $('adminTripFilter').selectedOptions[0];
+    const tripRawName = tripOpt && $('adminTripFilter').value !== 'ALL' ? (tripOpt.dataset.tripname || tripOpt.text) : 'All Trips';
+    const dFrom = $('adminFromDate').value ? dmy($('adminFromDate').value) : '';
+    const dTo = $('adminToDate').value ? dmy($('adminToDate').value) : '';
+    const periodStr = (dFrom || dTo) ? ` (${dFrom || 'Start'} to ${dTo || 'Present'})` : '';
+    $('info').textContent = `Employee: ${empText} | Trip: ${tripRawName}${periodStr}`;
   } else {
-    const tripText = $('uTripFilter').value !== 'ALL' ? ` | Trip: ${$('uTripFilter').selectedOptions[0]?.text || ''}` : ' | All Trips';
-    const dFrom = $('uFromDate').value ? dmy($('uFromDate').value) : 'Start';
-    const dTo = $('uToDate').value ? dmy($('uToDate').value) : 'Present';
-    const dateRangeStr = ($('uFromDate').value || $('uToDate').value) ? ` | Period: ${dFrom} to ${dTo}` : '';
-    $('info').textContent = `Employee: ${$('name').value} (${$('dept').value})${tripText}${dateRangeStr}`;
+    const empNameVal = $('name').value.trim();
+    const empDeptVal = $('dept').value.trim();
+    const empPart = empDeptVal ? `${empNameVal} (${empDeptVal})` : empNameVal;
+    const tripText = $('uTripFilter').value !== 'ALL' ? ($('uTripFilter').selectedOptions[0]?.text || '') : 'All Trips';
+    const dFrom = $('uFromDate').value ? dmy($('uFromDate').value) : '';
+    const dTo = $('uToDate').value ? dmy($('uToDate').value) : '';
+    const periodStr = (dFrom || dTo) ? ` (${dFrom || 'Start'} to ${dTo || 'Present'})` : '';
+    $('info').textContent = `Employee: ${empPart} | Trip: ${tripText}${periodStr}`;
   }
 
   const withImg = activeList.map((e, i) => [e, i + 1]).filter(([e]) => e.imgs && e.imgs.length);
@@ -1487,8 +1547,7 @@ function render() {
   $('bills').innerHTML = '<h2>Bill Copies</h2>' + withImg.map(([e, n]) => {
     const whoStr = adminAllView ? ` [${esc(e.empName || '')}]` : '';
     const tripStr = e.tripName ? ` | Trip: ${esc(e.tripName)}` : '';
-    const locStr = e.district ? ` (${esc(e.state || '')} - ${esc(e.district)})` : '';
-    return `<div class="bill"><p>S.No ${n} | ${code(n)} | Bill: ${esc(e.billno)}${whoStr}${tripStr}${locStr} | ${dmy(e.date)} – ${esc(e.detail)} – ₹${money(e.amount)}</p>${e.imgs.map(id => pics[id] ? `<img src="${pics[id]}" alt="Bill ${code(n)}">` : '').join('')}</div>`;
+    return `<div class="bill"><p>S.No ${n} | ${code(n)} | Bill: ${esc(e.billno)}${whoStr}${tripStr} | ${dmy(e.date)} – ${esc(e.detail)} – ₹${money(e.amount)}</p>${e.imgs.map(id => pics[id] ? `<img src="${pics[id]}" alt="Bill ${code(n)}">` : '').join('')}</div>`;
   }).join('');
 
   if (!$('reportsTab').hidden) renderReports();
@@ -1732,6 +1791,16 @@ $('clear').onclick = () => {
   }).catch(fail);
 };
 
+// Adjust colspan dynamically for Print so Total aligns cleanly with Amount column
+window.addEventListener('beforeprint', () => {
+  const adminAllView = isAdmin && $('adminMode').value === 'all';
+  $('totalColSpan').colSpan = adminAllView ? 9 : 8;
+});
+window.addEventListener('afterprint', () => {
+  const adminAllView = isAdmin && $('adminMode').value === 'all';
+  $('totalColSpan').colSpan = adminAllView ? 10 : 9;
+});
+
 $('print').onclick = () => window.print();
 
 async function excel() {
@@ -1743,7 +1812,7 @@ async function excel() {
   const ws = wb.addWorksheet('Expenses', { pageSetup: { ...setup } });
 
   const totalAmt = activeList.reduce((t, e) => t + Number(e.amount || 0), 0);
-  const advanceAmt = getFilteredAdvance(activeList);
+  const advanceAmt = getFilteredAdvance();
   const netDiff = totalAmt - advanceAmt;
   const subjectName = getSubjectNameForSettlement();
   const settleStatus = netDiff > 0
@@ -1754,10 +1823,8 @@ async function excel() {
 
   if (adminAllView) {
     ws.columns = [7, 11, 20, 22, 12, 15, 16, 15, 28, 14, 12, 14, 14].map(width => ({ width }));
-    ws.addRow(['JAYACHANDRA FRICTION MANAGEMENT SOLUTIONS — JBIPL - TRIP EXPENSE REPORT']).font = { bold: true, size: 14 };
-    const empText = $('empFilter').value === 'ALL' ? 'All Employees' : ($('empFilter').selectedOptions[0]?.text || '');
-    const tripText = $('adminTripFilter').value !== 'ALL' ? $('adminTripFilter').selectedOptions[0]?.text : 'All Trips';
-    ws.addRow([`Employee: ${empText} | Trip: ${tripText} | Period: ${$('adminFromDate').value || 'Start'} to ${$('adminToDate').value || 'Present'}`]);
+    ws.addRow(['JAYACHANDRA FRICTION MANAGEMENT SOLUTIONS — EXPENSE STATEMENT']).font = { bold: true, size: 14 };
+    ws.addRow([$('info').textContent]);
     ws.addRow([]);
     const line = (values, bold) => {
       const row = ws.addRow(values);
@@ -1790,9 +1857,8 @@ async function excel() {
     line(['', '', '', '', '', '', '', '', '', '', settleStatus, Math.abs(netDiff), ''], true);
   } else {
     ws.columns = [7, 11, 22, 12, 15, 16, 15, 30, 14, 12, 14, 14].map(width => ({ width }));
-    ws.addRow(['JAYACHANDRA FRICTION MANAGEMENT SOLUTIONS — JBIPL - TRIP EXPENSE REPORT']).font = { bold: true, size: 14 };
-    const tripText = $('uTripFilter').value !== 'ALL' ? $('uTripFilter').selectedOptions[0]?.text : 'All Trips';
-    ws.addRow([`Name: ${$('name').value} | Dept: ${$('dept').value} | Trip: ${tripText} | Period: ${$('uFromDate').value || 'Start'} to ${$('uToDate').value || 'Present'}`]);
+    ws.addRow(['JAYACHANDRA FRICTION MANAGEMENT SOLUTIONS — EXPENSE STATEMENT']).font = { bold: true, size: 14 };
+    ws.addRow([$('info').textContent]);
     ws.addRow([]);
     const line = (values, bold) => {
       const row = ws.addRow(values);
@@ -1880,7 +1946,7 @@ async function excel() {
 
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-  a.download = 'JBIPL-Trip-Expense-Report.xlsx';
+  a.download = 'JBIPL-Expense-Statement.xlsx';
   a.click();
 }
 
@@ -1962,7 +2028,6 @@ async function loadAllAdminData() {
   }
 }
 
-// Filter Handlers
 $('filterState').onchange = () => {
   fillDistrictSelect($('filterDistrict'), $('filterState').value, true);
   $('filterDistrict').value = 'ALL';

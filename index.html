@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#0f6b4b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Office Expense Manager</title>
+<title>JBIPL - Expense</title>
 <style>
 :root{
   color-scheme:light;
@@ -15,13 +15,11 @@
   --muted:#5a6b65;
   --line:#d5e0dc;
   --head:#e6f2ed;
-  --main:#0f6b4b;
-  --main-dark:#0a5239;
+  --main:#1b8a42;
+  --main-dark:#126830;
   --on:#ffffff;
   --bad:#c62828;
   --bad-bg:#ffebee;
-  --badge:#e3f2fd;
-  --badge-ink:#0d47a1;
   --shadow:0 2px 10px rgba(15,40,30,0.06);
   --radius:14px;
 }
@@ -34,13 +32,11 @@
     --muted:#95a8a1;
     --line:#2b3b34;
     --head:#1f332b;
-    --main:#4ec99b;
-    --main-dark:#3ab385;
+    --main:#4ec97b;
+    --main-dark:#3ab365;
     --on:#071710;
     --bad:#ff8a80;
     --bad-bg:#3b1818;
-    --badge:#172e45;
-    --badge-ink:#90caf9;
     --shadow:0 2px 12px rgba(0,0,0,0.3);
   }
 }
@@ -50,7 +46,20 @@ body{
   background:var(--bg);
   color:var(--ink);
   font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Calibri,sans-serif;
-  padding-bottom:32px;
+  padding-bottom:36px;
+}
+.brand-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.brand-logo-wrap{
+  background:#fff;
+  padding:4px 8px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 .app-bar{
   position:sticky;
@@ -58,37 +67,65 @@ body{
   z-index:50;
   background:var(--main);
   color:var(--on);
-  padding:12px 16px;
+  padding:10px 16px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  box-shadow:0 2px 8px rgba(0,0,0,0.12);
+  flex-wrap:wrap;
+  gap:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.14);
 }
 .app-bar h1{
   margin:0;
   font-size:18px;
-  font-weight:700;
+  font-weight:800;
   display:flex;
   align-items:center;
   gap:8px;
+  letter-spacing:0.3px;
 }
 .app-user{
   display:flex;
   align-items:center;
   gap:10px;
   font-size:13px;
+  font-weight:600;
 }
 .btn-logout{
-  background:rgba(255,255,255,0.18);
+  background:rgba(255,255,255,0.2);
   color:var(--on);
-  border:1px solid rgba(255,255,255,0.35);
+  border:1px solid rgba(255,255,255,0.4);
   padding:5px 12px;
   border-radius:20px;
   font-size:12px;
   font-weight:600;
   cursor:pointer;
 }
-main{max-width:1040px;margin:14px auto;padding:0 12px}
+.nav-tabs{
+  max-width:1080px;
+  margin:14px auto 0;
+  padding:0 12px;
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+}
+.tab-btn{
+  background:var(--card);
+  color:var(--ink);
+  border:1px solid var(--line);
+  padding:9px 18px;
+  border-radius:22px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.tab-btn.active{
+  background:var(--main);
+  color:var(--on);
+  border-color:var(--main);
+}
+main{max-width:1080px;margin:12px auto;padding:0 12px}
 h2{font-size:16px;margin:0 0 12px;font-weight:700;color:var(--ink)}
 .card{
   background:var(--card);
@@ -100,7 +137,7 @@ h2{font-size:16px;margin:0 0 12px;font-weight:700;color:var(--ink)}
 }
 .stats-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
   gap:10px;
   margin-bottom:14px;
 }
@@ -111,20 +148,19 @@ h2{font-size:16px;margin:0 0 12px;font-weight:700;color:var(--ink)}
   padding:12px 14px;
   box-shadow:var(--shadow);
 }
-.stat-label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.3px}
-.stat-val{font-size:20px;font-weight:700;margin-top:4px;color:var(--main)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.4px}
+.stat-val{font-size:20px;font-weight:800;margin-top:4px;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
 label{display:block;font-weight:600;font-size:13px;color:var(--ink)}
 input,select{
   width:100%;
-  padding:10px 12px;
+  padding:9px 11px;
   margin-top:4px;
   font:inherit;
   border:1px solid var(--line);
   border-radius:10px;
   background:var(--card);
   color:var(--ink);
-  transition:border-color 0.2s;
 }
 input:focus,select:focus{outline:none;border-color:var(--main)}
 input[readonly]{
@@ -132,24 +168,21 @@ input[readonly]{
   color:var(--ink);
   font-weight:600;
   cursor:not-allowed;
-  opacity:0.9;
 }
 button{
   font:inherit;
   font-weight:600;
-  padding:10px 16px;
+  padding:9px 16px;
   border-radius:10px;
   border:1px solid var(--main);
   background:var(--main);
   color:var(--on);
   cursor:pointer;
-  transition:opacity 0.15s,transform 0.1s;
 }
-button:active{transform:scale(0.98)}
 button:disabled{opacity:0.5;cursor:not-allowed}
 button.alt{background:transparent;color:var(--main)}
 button.del{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
-td button{padding:5px 10px;margin:2px;font-size:12px;border-radius:8px}
+td button{padding:4px 9px;margin:2px;font-size:12px;border-radius:8px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
 .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .thumbs div{
@@ -159,38 +192,79 @@ td button{padding:5px 10px;margin:2px;font-size:12px;border-radius:8px}
   border-radius:10px;
   border:1px solid var(--line);
 }
-.thumbs img{display:block;width:78px;height:78px;object-fit:cover;border-radius:8px;margin-bottom:5px}
+.thumbs img{display:block;width:76px;height:76px;object-fit:cover;border-radius:8px;margin-bottom:5px}
 .scroll{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse}
-th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:middle}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:middle;font-size:13px}
 th:last-child,td:last-child{border-right:0}
 tr:last-child td{border-bottom:0}
-th{background:var(--head);font-weight:700;font-size:13px;white-space:nowrap}
+th{background:var(--head);font-weight:700;white-space:nowrap}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 tfoot td{font-weight:700;background:var(--head);border-top:2px solid var(--line)}
 .pill{
   display:inline-block;
   padding:3px 9px;
   border-radius:20px;
-  font-size:12px;
-  font-weight:600;
+  font-size:11px;
+  font-weight:700;
   background:var(--head);
   color:var(--main);
+  white-space:nowrap;
 }
 .pill.none{background:var(--bg);color:var(--muted)}
+.pill.pay{background:#eef3ff;color:#1d4ed8}
+@media (prefers-color-scheme:dark){.pill.pay{background:#1c2942;color:#93c5fd}}
+.prog-wrap{
+  width:100%;
+  height:8px;
+  background:var(--bg);
+  border-radius:6px;
+  overflow:hidden;
+  margin-top:4px;
+}
+.prog-fill{
+  height:100%;
+  background:var(--main);
+  border-radius:6px;
+}
+.cat-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border-radius:20px;
+  background:var(--head);
+  border:1px solid var(--line);
+  font-size:13px;
+  font-weight:600;
+}
+.chip button{
+  padding:0 5px;
+  font-size:12px;
+  border:0;
+  background:transparent;
+  color:var(--bad);
+  font-weight:800;
+}
 #bills,.printonly{display:none}
 [hidden]{display:none!important}
 #login{
-  max-width:380px;
-  margin:48px auto;
+  max-width:400px;
+  margin:40px auto;
   padding:24px;
   border-radius:18px;
 }
-#login h2{font-size:22px;text-align:center;margin-bottom:16px}
+#login h2{font-size:20px;text-align:center;margin:10px 0 16px}
 #login label{margin-bottom:12px}
 #msg{color:var(--bad);font-weight:600;margin:12px 0 0;font-size:13px;text-align:center}
 #msg.ok{color:var(--main)}
-.admin-card{border:2px solid var(--main);background:var(--card)}
+.admin-card{border:2px solid var(--main)}
 .badge{
   display:inline-block;
   padding:2px 8px;
@@ -199,21 +273,28 @@ tfoot td{font-weight:700;background:var(--head);border-top:2px solid var(--line)
   background:#fff;
   color:var(--main);
   border-radius:20px;
-  letter-spacing:0.5px;
 }
-@page{size:A4;margin:12mm}
+.print-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:2px solid #222;
+  padding-bottom:8px;
+  margin-bottom:10px;
+}
+@page{size:A4;margin:11mm}
 @media print{
-  #login,.app-bar{display:none!important}
+  #login,.app-bar,.nav-tabs{display:none!important}
   .printonly:not([hidden]){display:block!important}
   :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--line:#555;--head:#e4e4e4}
-  body{padding:0;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .noprint{display:none!important}
   .card{border:0;padding:0;box-shadow:none}
   .scroll{border:1px solid #555;border-radius:0}
   thead{display:table-header-group}
   tfoot{display:table-row-group}
   tr{break-inside:avoid}
-  .sign{display:flex;justify-content:space-between;margin-top:50px}
+  .sign{display:flex;justify-content:space-between;margin-top:45px;font-weight:700}
   #bills.has{display:block;break-before:page}
   .bill{break-inside:avoid;border:1px solid #555;padding:10px;margin-bottom:12px}
   .bill p{margin:0 0 8px;font-weight:700}
@@ -225,10 +306,27 @@ tfoot td{font-weight:700;background:var(--head);border-top:2px solid var(--line)
 
 <!-- Login / Register Screen -->
 <div id="login" class="card noprint">
-  <h2 id="authTitle">Office Expense Login</h2>
+  <div style="text-align:center">
+    <svg width="230" height="64" viewBox="0 0 460 128" xmlns="http://www.w3.org/2000/svg" aria-label="Jayachandra Logo">
+      <g transform="translate(230,36)">
+        <circle cx="0" cy="0" r="28" fill="none" stroke="#555" stroke-width="5"/>
+        <path d="M0,-28 A28,28 0 1,1 -20,20" fill="none" stroke="#1b8a42" stroke-width="6"/>
+        <circle cx="-18" cy="-12" r="3" fill="#555"/><circle cx="-22" cy="4" r="3" fill="#555"/>
+        <circle cx="18" cy="-12" r="3" fill="#1b8a42"/><circle cx="22" cy="4" r="3" fill="#1b8a42"/>
+        <circle cx="0" cy="22" r="3" fill="#1b8a42"/>
+        <path d="M5,-18 L12,-18 L4,14 C2,20 -6,21 -11,17 L-8,11 C-5,13 -2,12 -1,9 Z" fill="#1b8a42"/>
+        <circle cx="11" cy="-22" r="5" fill="#fff" stroke="#1b8a42" stroke-width="3"/>
+      </g>
+      <text x="230" y="92" text-anchor="middle" font-family="Arial Black,Segoe UI,sans-serif" font-weight="900" font-size="30" fill="#1b8a42" letter-spacing="1.5">JAYACHANDRA</text>
+      <line x1="25" y1="100" x2="435" y2="100" stroke="#777" stroke-width="1.2"/>
+      <text x="230" y="114" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="11.5" fill="#222" letter-spacing="3.8">FRICTION MANAGEMENT SOLUTIONS</text>
+      <line x1="25" y1="120" x2="435" y2="120" stroke="#777" stroke-width="1.2"/>
+    </svg>
+  </div>
+  <h2 id="authTitle">JBIPL - Expense Login</h2>
   <div class="reg" hidden>
     <label>Full Name<input id="rname" placeholder="Enter your full name"></label>
-    <label>Department<input id="rdept" placeholder="e.g. Sales, Audit, Accounts"></label>
+    <label>Department<input id="rdept" placeholder="e.g. Audit, Sales, Accounts"></label>
   </div>
   <label>Email<input id="user" type="email" autocomplete="username" placeholder="name@company.com"></label>
   <label>Password<input id="pass" type="password" autocomplete="current-password" placeholder="Min 6 characters"></label>
@@ -246,33 +344,39 @@ tfoot td{font-weight:700;background:var(--head);border-top:2px solid var(--line)
 <!-- Main App Container -->
 <div id="appShell" hidden>
   <header class="app-bar noprint">
-    <h1>Office Expenses <span id="adminBadge" class="badge" hidden>ADMIN</span></h1>
+    <div class="brand-box">
+      <div class="brand-logo-wrap">
+        <svg width="135" height="36" viewBox="0 0 460 128" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(230,36)">
+            <circle cx="0" cy="0" r="28" fill="none" stroke="#555" stroke-width="5"/>
+            <path d="M0,-28 A28,28 0 1,1 -20,20" fill="none" stroke="#1b8a42" stroke-width="6"/>
+            <path d="M5,-18 L12,-18 L4,14 C2,20 -6,21 -11,17 L-8,11 C-5,13 -2,12 -1,9 Z" fill="#1b8a42"/>
+            <circle cx="11" cy="-22" r="5" fill="#fff" stroke="#1b8a42" stroke-width="3"/>
+          </g>
+          <text x="230" y="92" text-anchor="middle" font-family="Arial Black,Segoe UI,sans-serif" font-weight="900" font-size="30" fill="#1b8a42" letter-spacing="1.5">JAYACHANDRA</text>
+          <line x1="25" y1="100" x2="435" y2="100" stroke="#777" stroke-width="1.2"/>
+          <text x="230" y="114" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="11.5" fill="#222" letter-spacing="3.8">FRICTION MANAGEMENT SOLUTIONS</text>
+        </svg>
+      </div>
+      <h1>JBIPL - Expense <span id="adminBadge" class="badge" hidden>ADMIN</span></h1>
+    </div>
     <div class="app-user">
       <span id="who"></span>
       <button class="btn-logout" id="logout">Logout</button>
     </div>
   </header>
 
-  <main>
-    <!-- Summary Stats Cards -->
-    <div class="stats-grid noprint">
-      <div class="stat-card">
-        <div class="stat-label">Total Entries</div>
-        <div class="stat-val" id="statCount">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Amount</div>
-        <div class="stat-val" id="statAmount">₹0.00</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Attached Bills</div>
-        <div class="stat-val" id="statBills">0</div>
-      </div>
-    </div>
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs noprint">
+    <button class="tab-btn active" data-tab="expensesTab">Expenses</button>
+    <button class="tab-btn" data-tab="reportsTab">Reports &amp; Analytics</button>
+    <button class="tab-btn" data-tab="settingsTab">Settings</button>
+  </nav>
 
-    <!-- Admin Panel -->
+  <main>
+    <!-- Admin Filter Panel (Shown for Admin across Expenses & Reports) -->
     <div id="adminPanel" class="card admin-card noprint" hidden>
-      <h2>Admin Dashboard — All Employees</h2>
+      <h2>Admin Control &amp; Filters</h2>
       <div class="grid">
         <label>View Mode
           <select id="adminMode">
@@ -280,96 +384,290 @@ tfoot td{font-weight:700;background:var(--head);border-top:2px solid var(--line)
             <option value="mine">My Own Expenses Only</option>
           </select>
         </label>
-        <label id="empFilterBox">Select Employee
+        <label id="empFilterBox">Employee
           <select id="empFilter">
             <option value="ALL">All Employees</option>
           </select>
         </label>
-        <label id="monthFilterBox">Filter by Month
+        <label>Month
           <input id="adminMonth" type="month">
         </label>
-      </div>
-      <div class="bar">
-        <button class="alt" id="refreshAdmin">Refresh Data</button>
-        <span id="adminStatus" style="font-size:13px;color:var(--muted)"></span>
-      </div>
-    </div>
-
-    <!-- Employee Profile Info -->
-    <div id="profileBox" class="card grid noprint">
-      <label>Employee Name<input id="name" placeholder="Your name"></label>
-      <label>Department<input id="dept" placeholder="Your department"></label>
-      <label>Report Month<input id="month" type="month"></label>
-    </div>
-
-    <!-- Add / Edit Expense Form -->
-    <div id="entryBox" class="card noprint">
-      <h2 id="formTitle">Add New Expense</h2>
-      <div class="grid">
-        <label>Date<input id="date" type="date"></label>
-        <label>Category
-          <select id="cat">
-            <option>Travel</option>
-            <option>Food</option>
-            <option>Lodging</option>
-            <option>Fuel</option>
-            <option>Courier</option>
-            <option>Stationery</option>
-            <option>Maintenance</option>
-            <option>Other</option>
+        <label>State
+          <select id="filterState">
+            <option value="ALL">All States</option>
           </select>
         </label>
-        <label>Expense Detail<input id="detail" placeholder="e.g. Bus ticket to Madurai"></label>
-        <label>Bill No (Auto)<input id="billno" readonly></label>
-        <label>Amount (₹)<input id="amount" type="number" min="0" step="0.01" placeholder="0.00"></label>
-        <label>Bill Photo (Max 5)<input id="files" type="file" accept="image/*" multiple></label>
+        <label>District / Branch
+          <input id="filterDistrict" placeholder="Filter by district...">
+        </label>
       </div>
-      <div class="thumbs" id="thumbs"></div>
       <div class="bar">
-        <button id="save">Save Expense</button>
-        <button class="alt" id="cancel">Clear</button>
+        <button class="alt" id="refreshAdmin">Refresh All Data</button>
+        <span id="adminStatus" style="font-size:12px;color:var(--muted)"></span>
       </div>
     </div>
 
-    <!-- Expense Table -->
-    <div class="card">
-      <p class="printonly" id="info"></p>
-      <div class="scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>S.No</th>
-            <th>Code</th>
-            <th class="empCol" hidden>Employee</th>
-            <th>Date</th>
-            <th>Category</th>
-            <th>Detail</th>
-            <th>Bill No</th>
-            <th class="num">Amount (₹)</th>
-            <th>Bill</th>
-            <th class="noprint actionCol">Action</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-        <tfoot>
-          <tr>
-            <td id="totalColSpan" colspan="6">Total</td>
-            <td class="num" id="total">0.00</td>
-            <td></td>
-            <td class="noprint actionCol"></td>
-          </tr>
-        </tfoot>
-      </table>
+    <!-- ==================== TAB 1: EXPENSES ==================== -->
+    <section id="expensesTab">
+      <!-- Summary Stats Cards -->
+      <div class="stats-grid noprint">
+        <div class="stat-card">
+          <div class="stat-label">Total Entries</div>
+          <div class="stat-val" id="statCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Spend</div>
+          <div class="stat-val" id="statAmount">₹0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Bill Copies</div>
+          <div class="stat-val" id="statBills">0</div>
+        </div>
       </div>
-      <div class="printonly"><div class="sign"><span>Prepared by</span><span>Checked by</span><span>Approved by</span></div></div>
-      <div class="bar noprint">
-        <button id="print">Print Report</button>
-        <button class="alt" id="xlsx">Download Excel</button>
-        <button class="del" id="clear">Delete All</button>
-      </div>
-    </div>
 
-    <section id="bills"></section>
+      <!-- Employee Profile Info -->
+      <div id="profileBox" class="card grid noprint">
+        <label>Employee Name<input id="name" placeholder="Your name"></label>
+        <label>Department<input id="dept" placeholder="Your department"></label>
+        <label>Report Month<input id="month" type="month"></label>
+      </div>
+
+      <!-- Add / Edit Expense Form -->
+      <div id="entryBox" class="card noprint">
+        <h2 id="formTitle">Add New Expense</h2>
+        <div class="grid">
+          <label>Date<input id="date" type="date"></label>
+          <label>Category
+            <select id="cat"></select>
+          </label>
+          <label>Payment Mode
+            <select id="payMode">
+              <option>UPI</option>
+              <option>Cash</option>
+              <option>Credit Card</option>
+              <option>Debit Card</option>
+              <option>Company Card</option>
+              <option>Bank Transfer</option>
+            </select>
+          </label>
+          <label>Trip State
+            <select id="state">
+              <option>Tamil Nadu</option>
+              <option>Kerala</option>
+              <option>Karnataka</option>
+              <option>Telangana</option>
+              <option>Andhra Pradesh</option>
+              <option>Puducherry</option>
+              <option>Goa</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>District / Place
+            <input id="district" list="distSuggestions" placeholder="e.g. Coimbatore, Hosur, Madurai">
+            <datalist id="distSuggestions">
+              <option value="Coimbatore"><option value="Hosur"><option value="Madurai">
+              <option value="Dindigul"><option value="Tirupur"><option value="Sulur">
+              <option value="Annur"><option value="Karumathampatti"><option value="Palakkad">
+              <option value="Kochi"><option value="Bengaluru"><option value="Chennai"><option value="Hyderabad">
+            </datalist>
+          </label>
+          <label>Expense Detail<input id="detail" placeholder="e.g. Bus ticket / Hotel stay"></label>
+          <label>Bill No (Auto)<input id="billno" readonly></label>
+          <label>Amount (₹)<input id="amount" type="number" min="0" step="0.01" placeholder="0.00"></label>
+          <label>Bill Photo (Max 5)<input id="files" type="file" accept="image/*" multiple></label>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="bar">
+          <button id="save">Save Expense</button>
+          <button class="alt" id="cancel">Clear</button>
+        </div>
+      </div>
+
+      <!-- Expense Table -->
+      <div class="card">
+        <div class="printonly">
+          <div class="print-header">
+            <div>
+              <strong style="font-size:18px;color:#1b8a42">JAYACHANDRA</strong>
+              <div style="font-size:10px;letter-spacing:1.5px">FRICTION MANAGEMENT SOLUTIONS</div>
+            </div>
+            <div style="text-align:right">
+              <strong style="font-size:15px">JBIPL - EXPENSE REPORT</strong>
+            </div>
+          </div>
+          <p id="info" style="margin:0 0 8px;font-weight:600"></p>
+        </div>
+
+        <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>S.No</th>
+              <th>Code</th>
+              <th class="empCol" hidden>Employee</th>
+              <th>Date</th>
+              <th>State / District</th>
+              <th>Category</th>
+              <th>Detail</th>
+              <th>Payment</th>
+              <th>Bill No</th>
+              <th class="num">Amount (₹)</th>
+              <th>Bill</th>
+              <th class="noprint actionCol">Action</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+          <tfoot>
+            <tr>
+              <td id="totalColSpan" colspan="8">Total</td>
+              <td class="num" id="total">0.00</td>
+              <td></td>
+              <td class="noprint actionCol"></td>
+            </tr>
+          </tfoot>
+        </table>
+        </div>
+        <div class="printonly"><div class="sign"><span>Prepared by</span><span>Checked by</span><span>Approved by</span></div></div>
+        <div class="bar noprint">
+          <button id="print">Print Report</button>
+          <button class="alt" id="xlsx">Download Excel</button>
+          <button class="del" id="clear">Delete All</button>
+        </div>
+      </div>
+
+      <section id="bills"></section>
+    </section>
+
+    <!-- ==================== TAB 2: REPORTS & ANALYTICS ==================== -->
+    <section id="reportsTab" hidden>
+      <!-- Filters for Non-Admin users on Reports Tab -->
+      <div id="userReportFilter" class="card grid noprint">
+        <label>Filter by State
+          <select id="uFilterState">
+            <option value="ALL">All States</option>
+          </select>
+        </label>
+        <label>Filter by District
+          <input id="uFilterDistrict" placeholder="Type district name...">
+        </label>
+        <label>Filter by Payment Mode
+          <select id="uFilterPay">
+            <option value="ALL">All Payment Modes</option>
+            <option>UPI</option>
+            <option>Cash</option>
+            <option>Credit Card</option>
+            <option>Debit Card</option>
+            <option>Company Card</option>
+            <option>Bank Transfer</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Filtered Total Spend</div>
+          <div class="stat-val" id="repTotal">₹0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Top Expense Category</div>
+          <div class="stat-val" id="repTopCat" style="font-size:16px">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Top Location</div>
+          <div class="stat-val" id="repTopLoc" style="font-size:16px">-</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Category-wise Expense Breakdown (%)</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th class="num">Entries</th>
+                <th class="num">Amount (₹)</th>
+                <th class="num">Share (%)</th>
+                <th style="width:35%">Distribution</th>
+              </tr>
+            </thead>
+            <tbody id="catReportBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Payment Mode Summary (%)</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Payment Mode</th>
+                  <th class="num">Count</th>
+                  <th class="num">Amount (₹)</th>
+                  <th class="num">%</th>
+                </tr>
+              </thead>
+              <tbody id="payReportBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>State &amp; District Trip Summary (%)</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>State — District</th>
+                  <th class="num">Count</th>
+                  <th class="num">Amount (₹)</th>
+                  <th class="num">%</th>
+                </tr>
+              </thead>
+              <tbody id="locReportBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SETTINGS ==================== -->
+    <section id="settingsTab" hidden>
+      <!-- Shared Expense Categories -->
+      <div class="card">
+        <h2>Shared Expense Categories (Visible to All Staff)</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:0">
+          Add a new category below. Once added, it will immediately appear in the dropdown for all employees in JBIPL.
+        </p>
+        <div class="bar" style="margin-top:8px">
+          <input id="newCatInput" placeholder="Enter new category name (e.g. Toll, Parking, Courier)" style="max-width:340px;margin:0">
+          <button id="addCatBtn">Add Category</button>
+        </div>
+        <div id="catChipsList" class="cat-chips"></div>
+      </div>
+
+      <!-- Account & Password Settings -->
+      <div class="card">
+        <h2>Account &amp; Password Settings</h2>
+        <div class="grid" style="max-width:600px">
+          <label>Account Email
+            <input id="setEmail" readonly>
+          </label>
+          <label>New Password
+            <input id="newPassInput" type="password" placeholder="Enter new password (min 6 chars)">
+          </label>
+          <label>Confirm New Password
+            <input id="confirmPassInput" type="password" placeholder="Re-enter new password">
+          </label>
+        </div>
+        <div class="bar">
+          <button id="changePassBtn">Update Password</button>
+        </div>
+        <p id="passMsg" style="font-size:13px;font-weight:600;margin-top:10px"></p>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -379,6 +677,8 @@ tfoot td{font-weight:700;background:var(--head);border-top:2px solid var(--line)
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script>
 const ADMIN_EMAIL = "karthikmohan6473@gmail.com";
+const DEFAULT_CATEGORIES = ["Travel", "Food", "Lodging", "Fuel", "Courier", "Stationery", "Maintenance", "Other"];
+const STATES_LIST = ["Tamil Nadu", "Kerala", "Karnataka", "Telangana", "Andhra Pradesh", "Puducherry", "Goa", "Other"];
 
 const firebaseConfig = {
   apiKey: "AIzaSyBZUguc_wQE2MiNXjohtXr4FHU_DNsP1Bc",
@@ -390,7 +690,8 @@ const firebaseConfig = {
 };
 
 const $ = id => document.getElementById(id);
-let myList = [], allList = [], allUsers = {}, imgs = [], editId = null, me = null, currentUser = null, isAdmin = false, armed = false, busy = 0, pics = {};
+let myList = [], allList = [], allUsers = {}, sharedCats = [...DEFAULT_CATEGORIES];
+let imgs = [], editId = null, me = null, currentUser = null, isAdmin = false, armed = false, busy = 0, pics = {};
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const money = n => Number(n || 0).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -409,7 +710,128 @@ try {
 const col = n => me.collection(n);
 const fail = e => alert('Error: ' + (e.code || e.message));
 
-// Auto-generate next Bill Number (BILL-001, BILL-002...)
+// Populate State dropdowns
+['filterState', 'uFilterState'].forEach(selId => {
+  const el = $(selId);
+  STATES_LIST.forEach(st => {
+    const opt = document.createElement('option');
+    opt.value = st;
+    opt.textContent = st;
+    el.appendChild(opt);
+  });
+});
+
+// Navigation Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.tab;
+    ['expensesTab', 'reportsTab', 'settingsTab'].forEach(t => $(t).hidden = (t !== target));
+    if (isAdmin) {
+      $('adminPanel').hidden = (target === 'settingsTab');
+    }
+    if (target === 'reportsTab') renderReports();
+  };
+});
+
+// Shared Categories Management
+function syncCategoryUI() {
+  const currentVal = $('cat').value;
+  $('cat').innerHTML = sharedCats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  if (sharedCats.includes(currentVal)) $('cat').value = currentVal;
+
+  $('catChipsList').innerHTML = sharedCats.map(c => {
+    const isDefault = DEFAULT_CATEGORIES.includes(c);
+    const delBtn = (!isDefault || isAdmin) ? `<button type="button" data-delcat="${esc(c)}" title="Remove">×</button>` : '';
+    return `<span class="chip">${esc(c)}${delBtn}</span>`;
+  }).join('');
+}
+
+async function loadSharedCategories() {
+  try {
+    const doc = await db.collection('settings').doc('categories').get();
+    if (doc.exists && Array.isArray(doc.data().list) && doc.data().list.length) {
+      sharedCats = doc.data().list;
+    } else {
+      await db.collection('settings').doc('categories').set({ list: DEFAULT_CATEGORIES });
+      sharedCats = [...DEFAULT_CATEGORIES];
+    }
+  } catch (e) {
+    console.warn('Using default categories:', e);
+    sharedCats = [...DEFAULT_CATEGORIES];
+  }
+  syncCategoryUI();
+}
+
+$('addCatBtn').onclick = async () => {
+  const raw = $('newCatInput').value.trim();
+  if (!raw) return alert('Enter a category name.');
+  const formatted = raw.charAt(0).toUpperCase() + raw.slice(1);
+  if (sharedCats.some(c => c.toLowerCase() === formatted.toLowerCase())) {
+    return alert('This category already exists.');
+  }
+  $('addCatBtn').disabled = true;
+  try {
+    const updated = [...sharedCats, formatted];
+    await db.collection('settings').doc('categories').set({ list: updated });
+    sharedCats = updated;
+    $('newCatInput').value = '';
+    syncCategoryUI();
+  } catch (e) {
+    fail(e);
+  }
+  $('addCatBtn').disabled = false;
+};
+
+$('catChipsList').onclick = async ev => {
+  const catName = ev.target.dataset.delcat;
+  if (!catName) return;
+  if (!confirm(`Remove category "${catName}" for all users?`)) return;
+  try {
+    const updated = sharedCats.filter(c => c !== catName);
+    await db.collection('settings').doc('categories').set({ list: updated });
+    sharedCats = updated;
+    syncCategoryUI();
+  } catch (e) {
+    fail(e);
+  }
+};
+
+// Change Password in Settings
+$('changePassBtn').onclick = async () => {
+  const p1 = $('newPassInput').value;
+  const p2 = $('confirmPassInput').value;
+  const msg = $('passMsg');
+  msg.style.color = 'var(--bad)';
+
+  if (p1.length < 6) {
+    msg.textContent = 'Password must be at least 6 characters.';
+    return;
+  }
+  if (p1 !== p2) {
+    msg.textContent = 'Passwords do not match.';
+    return;
+  }
+  $('changePassBtn').disabled = true;
+  msg.textContent = 'Updating password...';
+  try {
+    await currentUser.updatePassword(p1);
+    $('newPassInput').value = '';
+    $('confirmPassInput').value = '';
+    msg.style.color = 'var(--main)';
+    msg.textContent = 'Password updated successfully!';
+  } catch (e) {
+    if (e.code === 'auth/requires-recent-login') {
+      msg.textContent = 'For security, please Logout and Login again before changing password.';
+    } else {
+      msg.textContent = 'Error: ' + (e.message || e.code);
+    }
+  }
+  $('changePassBtn').disabled = false;
+};
+
+// Auto-generate next Bill Number
 function getNextBillNo() {
   let maxNum = 0;
   myList.forEach(item => {
@@ -432,39 +854,59 @@ const saveProfile = () => {
   }, { merge: true }).catch(fail);
 };
 
-function getActiveList() {
-  if (!isAdmin || $('adminMode').value === 'mine') {
-    return [...myList].sort((a, b) => a.date.localeCompare(b.date));
+function getActiveList(forReports = false) {
+  const adminAllView = isAdmin && $('adminMode').value === 'all';
+  let base = adminAllView ? [...allList] : [...myList];
+
+  if (isAdmin) {
+    const emp = $('empFilter').value;
+    const mon = $('adminMonth').value;
+    const st = $('filterState').value;
+    const dist = $('filterDistrict').value.trim().toLowerCase();
+
+    base = base.filter(e => {
+      if (adminAllView && emp !== 'ALL' && e.uid !== emp) return false;
+      if (mon && !(e.date && e.date.startsWith(mon))) return false;
+      if (st !== 'ALL' && (e.state || 'Tamil Nadu') !== st) return false;
+      if (dist && !(e.district || '').toLowerCase().includes(dist)) return false;
+      return true;
+    });
+  } else if (forReports) {
+    const st = $('uFilterState').value;
+    const dist = $('uFilterDistrict').value.trim().toLowerCase();
+    const pay = $('uFilterPay').value;
+
+    base = base.filter(e => {
+      if (st !== 'ALL' && (e.state || 'Tamil Nadu') !== st) return false;
+      if (dist && !(e.district || '').toLowerCase().includes(dist)) return false;
+      if (pay !== 'ALL' && (e.payMode || 'UPI') !== pay) return false;
+      return true;
+    });
   }
-  const emp = $('empFilter').value;
-  const mon = $('adminMonth').value;
-  return allList
-    .filter(e => (emp === 'ALL' || e.uid === emp) && (!mon || (e.date && e.date.startsWith(mon))))
-    .sort((a, b) => a.date.localeCompare(b.date));
+
+  return base.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 function render() {
   const adminAllView = isAdmin && $('adminMode').value === 'all';
-  const activeList = getActiveList();
+  const activeList = getActiveList(false);
 
   $('profileBox').hidden = adminAllView;
   $('entryBox').hidden = adminAllView;
   $('empFilterBox').hidden = !adminAllView;
-  $('monthFilterBox').hidden = !adminAllView;
   $('clear').hidden = adminAllView;
+  $('userReportFilter').hidden = isAdmin;
 
   document.querySelectorAll('.empCol').forEach(el => el.hidden = !adminAllView);
   document.querySelectorAll('.actionCol').forEach(el => el.hidden = adminAllView);
-  $('totalColSpan').colSpan = adminAllView ? 7 : 6;
+  $('totalColSpan').colSpan = adminAllView ? 9 : 8;
 
-  // Update Top App Summary Cards
   const totalAmt = activeList.reduce((s, e) => s + Number(e.amount || 0), 0);
   const totalBills = activeList.reduce((s, e) => s + (e.imgs ? e.imgs.length : 0), 0);
   $('statCount').textContent = activeList.length;
   $('statAmount').textContent = '₹' + money(totalAmt);
   $('statBills').textContent = totalBills;
 
-  // Keep auto bill number updated when adding new
   if (!editId) {
     $('billno').value = getNextBillNo();
   }
@@ -479,26 +921,32 @@ function render() {
     const billBadge = e.imgs && e.imgs.length
       ? `<span class="pill">Attached (${e.imgs.length})</span>`
       : `<span class="pill none">No bill</span>`;
+    const locText = `${esc(e.state || 'Tamil Nadu')}${e.district ? '<br><small style="color:var(--muted)">' + esc(e.district) + '</small>' : ''}`;
+
     return `<tr>
       <td>${i + 1}</td>
       <td><b>${code(i + 1)}</b></td>
       ${empLabel}
-      <td>${dmy(e.date)}</td>
+      <td style="white-space:nowrap">${dmy(e.date)}</td>
+      <td>${locText}</td>
       <td>${esc(e.cat)}</td>
       <td>${esc(e.detail)}</td>
-      <td>${esc(e.billno)}</td>
+      <td><span class="pill pay">${esc(e.payMode || 'UPI')}</span></td>
+      <td style="white-space:nowrap">${esc(e.billno)}</td>
       <td class="num"><b>${money(e.amount)}</b></td>
       <td>${billBadge}</td>
       ${actionCell}
     </tr>`;
-  }).join('') || `<tr><td colspan="9" style="text-align:center;padding:20px;color:var(--muted)">No expenses recorded yet.</td></tr>`;
+  }).join('') || `<tr><td colspan="12" style="text-align:center;padding:20px;color:var(--muted)">No expenses found for selected filters.</td></tr>`;
 
   $('total').textContent = money(totalAmt);
 
   if (adminAllView) {
     const empText = $('empFilter').value === 'ALL' ? 'All Employees' : ($('empFilter').selectedOptions[0]?.text || '');
     const monText = $('adminMonth').value ? dmy($('adminMonth').value) : 'All Months';
-    $('info').textContent = `Admin Report | Employee: ${empText} | Month: ${monText}`;
+    const stText = $('filterState').value !== 'ALL' ? ` | State: ${$('filterState').value}` : '';
+    const distText = $('filterDistrict').value.trim() ? ` | District: ${$('filterDistrict').value.trim()}` : '';
+    $('info').textContent = `Employee: ${empText} | Month: ${monText}${stText}${distText}`;
   } else {
     $('info').textContent = `Name: ${$('name').value}   |   Department: ${$('dept').value}   |   Month: ${dmy($('month').value)}`;
   }
@@ -507,8 +955,71 @@ function render() {
   $('bills').className = withImg.length ? 'has' : '';
   $('bills').innerHTML = '<h2>Bill Copies</h2>' + withImg.map(([e, n]) => {
     const whoStr = adminAllView ? ` [${esc(e.empName || '')}]` : '';
-    return `<div class="bill"><p>S.No ${n} | ${code(n)} | Bill: ${esc(e.billno)}${whoStr} | ${dmy(e.date)} – ${esc(e.detail)} – ₹${money(e.amount)}</p>${e.imgs.map(id => pics[id] ? `<img src="${pics[id]}" alt="Bill ${code(n)}">` : '').join('')}</div>`;
+    const locStr = e.district ? ` (${esc(e.state || '')} - ${esc(e.district)})` : '';
+    return `<div class="bill"><p>S.No ${n} | ${code(n)} | Bill: ${esc(e.billno)}${whoStr}${locStr} | ${dmy(e.date)} – ${esc(e.detail)} – ₹${money(e.amount)}</p>${e.imgs.map(id => pics[id] ? `<img src="${pics[id]}" alt="Bill ${code(n)}">` : '').join('')}</div>`;
   }).join('');
+
+  if (!$('reportsTab').hidden) renderReports();
+}
+
+// Analytics & Percentage Reports Renderer
+function renderReports() {
+  const data = getActiveList(true);
+  const grandTotal = data.reduce((s, e) => s + Number(e.amount || 0), 0);
+  $('repTotal').textContent = '₹' + money(grandTotal);
+
+  const groupBy = (keyFn) => {
+    const map = {};
+    data.forEach(e => {
+      const k = keyFn(e);
+      if (!map[k]) map[k] = { count: 0, amount: 0 };
+      map[k].count += 1;
+      map[k].amount += Number(e.amount || 0);
+    });
+    return Object.entries(map).sort((a, b) => b[1].amount - a[1].amount);
+  };
+
+  const catGroups = groupBy(e => e.cat || 'Other');
+  const payGroups = groupBy(e => e.payMode || 'UPI');
+  const locGroups = groupBy(e => `${e.state || 'Tamil Nadu'}${e.district ? ' — ' + e.district : ''}`);
+
+  $('repTopCat').textContent = catGroups.length
+    ? `${catGroups[0][0]} (₹${money(catGroups[0][1].amount)})`
+    : '-';
+  $('repTopLoc').textContent = locGroups.length
+    ? `${locGroups[0][0]} (₹${money(locGroups[0][1].amount)})`
+    : '-';
+
+  $('catReportBody').innerHTML = catGroups.map(([cat, info]) => {
+    const pct = grandTotal > 0 ? ((info.amount / grandTotal) * 100).toFixed(1) : '0.0';
+    return `<tr>
+      <td><b>${esc(cat)}</b></td>
+      <td class="num">${info.count}</td>
+      <td class="num"><b>${money(info.amount)}</b></td>
+      <td class="num">${pct}%</td>
+      <td><div class="prog-wrap"><div class="prog-fill" style="width:${pct}%"></div></div></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">No data available</td></tr>';
+
+  $('payReportBody').innerHTML = payGroups.map(([mode, info]) => {
+    const pct = grandTotal > 0 ? ((info.amount / grandTotal) * 100).toFixed(1) : '0.0';
+    return `<tr>
+      <td><span class="pill pay">${esc(mode)}</span></td>
+      <td class="num">${info.count}</td>
+      <td class="num"><b>${money(info.amount)}</b></td>
+      <td class="num">${pct}%</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">No data available</td></tr>';
+
+  $('locReportBody').innerHTML = locGroups.map(([loc, info]) => {
+    const pct = grandTotal > 0 ? ((info.amount / grandTotal) * 100).toFixed(1) : '0.0';
+    return `<tr>
+      <td><b>${esc(loc)}</b></td>
+      <td class="num">${info.count}</td>
+      <td class="num"><b>${money(info.amount)}</b></td>
+      <td class="num">${pct}%</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">No data available</td></tr>';
 }
 
 function thumbs() {
@@ -519,7 +1030,7 @@ function reset() {
   editId = null;
   imgs = [];
   thumbs();
-  ['detail', 'amount', 'files'].forEach(i => $(i).value = '');
+  ['detail', 'district', 'amount', 'files'].forEach(i => $(i).value = '');
   $('billno').value = getNextBillNo();
   $('formTitle').textContent = 'Add New Expense';
   $('save').textContent = 'Save Expense';
@@ -584,6 +1095,9 @@ $('save').onclick = async () => {
     uid: currentUser.uid,
     date,
     cat: $('cat').value,
+    payMode: $('payMode').value,
+    state: $('state').value,
+    district: $('district').value.trim(),
     detail,
     billno: autoBillNo,
     amount,
@@ -637,7 +1151,14 @@ $('rows').onclick = ev => {
     if (!e) return;
     editId = e.id;
     imgs = (e.imgs || []).filter(id => pics[id]).map(id => ({ id, src: pics[id] }));
-    ['date', 'cat', 'detail', 'billno', 'amount'].forEach(k => $(k).value = e[k]);
+    $('date').value = e.date || '';
+    $('cat').value = e.cat || sharedCats[0];
+    $('payMode').value = e.payMode || 'UPI';
+    $('state').value = e.state || 'Tamil Nadu';
+    $('district').value = e.district || '';
+    $('detail').value = e.detail || '';
+    $('billno').value = e.billno || '';
+    $('amount').value = e.amount ?? '';
     $('formTitle').textContent = 'Update Expense';
     $('save').textContent = 'Update Expense';
     thumbs();
@@ -663,20 +1184,20 @@ $('clear').onclick = () => {
 
 $('print').onclick = () => window.print();
 
-// Fixed Excel Export: Clean spacing so Details and Bill Photos NEVER overlap
+// Excel Export with State, District, Payment Mode & Non-overlapping Bill Images
 async function excel() {
   const adminAllView = isAdmin && $('adminMode').value === 'all';
-  const activeList = getActiveList();
+  const activeList = getActiveList(false);
   const wb = new ExcelJS.Workbook();
-  const setup = { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
+  const setup = { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
   const box = { style: 'thin' }, border = { top: box, left: box, bottom: box, right: box };
   const ws = wb.addWorksheet('Expenses', { pageSetup: { ...setup } });
 
   if (adminAllView) {
-    ws.columns = [7, 11, 22, 12, 15, 32, 12, 14, 15].map(width => ({ width }));
-    ws.addRow(['Office Expense Report (Admin Consolidated)']).font = { bold: true, size: 16 };
+    ws.columns = [7, 11, 20, 12, 15, 16, 15, 30, 14, 12, 14, 14].map(width => ({ width }));
+    ws.addRow(['JAYACHANDRA FRICTION MANAGEMENT SOLUTIONS — JBIPL - EXPENSE REPORT']).font = { bold: true, size: 14 };
     const empText = $('empFilter').value === 'ALL' ? 'All Employees' : ($('empFilter').selectedOptions[0]?.text || '');
-    ws.addRow([`Filter: ${empText}   |   Month: ${$('adminMonth').value || 'All'}`]);
+    ws.addRow([`Employee: ${empText} | Month: ${$('adminMonth').value || 'All'} | State: ${$('filterState').value} | District: ${$('filterDistrict').value || 'All'}`]);
     ws.addRow([]);
     const line = (values, bold) => {
       const row = ws.addRow(values);
@@ -685,25 +1206,28 @@ async function excel() {
         c.alignment = { vertical: 'middle', wrapText: true };
         if (bold) c.font = { bold: true };
       });
-      row.getCell(8).numFmt = '#,##0.00';
+      row.getCell(11).numFmt = '#,##0.00';
     };
-    line(['S.No', 'Code', 'Employee', 'Date', 'Category', 'Detail', 'Bill No', 'Amount (₹)', 'Bill'], true);
+    line(['S.No', 'Code', 'Employee', 'Date', 'State', 'District', 'Category', 'Detail', 'Payment Mode', 'Bill No', 'Amount (₹)', 'Bill'], true);
     activeList.forEach((e, i) => line([
       i + 1,
       code(i + 1),
       `${e.empName || ''} (${e.empDept || ''})`,
       dmy(e.date),
+      e.state || 'Tamil Nadu',
+      e.district || '-',
       e.cat,
       e.detail,
+      e.payMode || 'UPI',
       e.billno,
       Number(e.amount || 0),
       e.imgs && e.imgs.length ? 'Attached (' + e.imgs.length + ')' : 'No bill'
     ]));
     const total = activeList.reduce((t, e) => t + Number(e.amount || 0), 0), last = 4 + activeList.length;
-    line(['', '', '', '', '', '', 'Total', activeList.length ? { formula: `SUM(H5:H${last})`, result: total } : 0, ''], true);
+    line(['', '', '', '', '', '', '', '', '', 'Total', activeList.length ? { formula: `SUM(K5:K${last})`, result: total } : 0, ''], true);
   } else {
-    ws.columns = [7, 11, 12, 15, 34, 12, 14, 15].map(width => ({ width }));
-    ws.addRow(['Office Expense Report']).font = { bold: true, size: 16 };
+    ws.columns = [7, 11, 12, 15, 16, 15, 32, 14, 12, 14, 14].map(width => ({ width }));
+    ws.addRow(['JAYACHANDRA FRICTION MANAGEMENT SOLUTIONS — JBIPL - EXPENSE REPORT']).font = { bold: true, size: 14 };
     ws.addRow([`Name: ${$('name').value}   Department: ${$('dept').value}   Month: ${$('month').value}`]);
     ws.addRow([]);
     const line = (values, bold) => {
@@ -713,29 +1237,32 @@ async function excel() {
         c.alignment = { vertical: 'middle', wrapText: true };
         if (bold) c.font = { bold: true };
       });
-      row.getCell(7).numFmt = '#,##0.00';
+      row.getCell(10).numFmt = '#,##0.00';
     };
-    line(['S.No', 'Code', 'Date', 'Category', 'Detail', 'Bill No', 'Amount (₹)', 'Bill'], true);
+    line(['S.No', 'Code', 'Date', 'State', 'District', 'Category', 'Detail', 'Payment Mode', 'Bill No', 'Amount (₹)', 'Bill'], true);
     activeList.forEach((e, i) => line([
       i + 1,
       code(i + 1),
       dmy(e.date),
+      e.state || 'Tamil Nadu',
+      e.district || '-',
       e.cat,
       e.detail,
+      e.payMode || 'UPI',
       e.billno,
       Number(e.amount || 0),
       e.imgs && e.imgs.length ? 'Attached (' + e.imgs.length + ')' : 'No bill'
     ]));
     const total = activeList.reduce((t, e) => t + Number(e.amount || 0), 0), last = 4 + activeList.length;
-    line(['', '', '', '', '', 'Total', activeList.length ? { formula: `SUM(G5:G${last})`, result: total } : 0, ''], true);
+    line(['', '', '', '', '', '', '', '', 'Total', activeList.length ? { formula: `SUM(J5:J${last})`, result: total } : 0, ''], true);
   }
 
   ws.addRow([]);
   ws.addRow([]);
   ws.addRow(['Prepared by', '', '', 'Checked by', '', '', 'Approved by']);
 
-  // Bills Sheet - Separate Header Row & Cleanly Spaced Image Below
-  const bs = wb.addWorksheet('Bills', { pageSetup: { ...setup } });
+  // Bills Sheet
+  const bs = wb.addWorksheet('Bills', { pageSetup: { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
   bs.getColumn(1).width = 95;
   let currentRow = 1;
 
@@ -752,19 +1279,18 @@ async function excel() {
         const w = Math.round(im.width * f);
         const h = Math.round(im.height * f);
 
-        // 1. Header Row with full details & solid background
         const headRow = bs.getRow(currentRow);
         headRow.height = 28;
         const headCell = bs.getCell(currentRow, 1);
         const empPrefix = adminAllView ? `${e.empName || ''} | ` : '';
-        headCell.value = `S.No ${i + 1} | ${code(i + 1)} | Bill: ${e.billno || '-'} | ${empPrefix}${dmy(e.date)} | ${e.detail} | ₹${money(e.amount)} (Photo ${k + 1}/${e.imgs.length})`;
-        headCell.font = { bold: true, size: 11, color: { argb: 'FF0F6B4B' } };
+        const locPrefix = e.district ? `${e.state || ''} (${e.district}) | ` : '';
+        headCell.value = `S.No ${i + 1} | ${code(i + 1)} | Bill: ${e.billno || '-'} | ${empPrefix}${locPrefix}${dmy(e.date)} | ${e.detail} | ${e.payMode || 'UPI'} | ₹${money(e.amount)} (Photo ${k + 1}/${e.imgs.length})`;
+        headCell.font = { bold: true, size: 10.5, color: { argb: 'FF1B8A42' } };
         headCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE6F2ED' } };
         headCell.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
         headCell.border = border;
 
-        // 2. Image starts on the NEXT row (0-indexed currentRow = 1-indexed currentRow + 1)
-        const imgStartRow0 = currentRow; // 0-indexed row below header
+        const imgStartRow0 = currentRow;
         const rowsNeededForImg = Math.ceil(h / 20) + 1;
 
         for (let r = currentRow + 1; r <= currentRow + rowsNeededForImg; r++) {
@@ -778,7 +1304,6 @@ async function excel() {
           editAs: 'oneCell'
         });
 
-        // 3. Add 2 blank buffer rows before next bill
         currentRow += rowsNeededForImg + 2;
       } catch (imgErr) {
         console.warn('Skipping image in Excel:', imgErr);
@@ -788,7 +1313,7 @@ async function excel() {
 
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-  a.download = (adminAllView ? 'all-employees-expense-' : 'expense-') + ($('adminMonth').value || $('month').value || 'report') + '.xlsx';
+  a.download = 'JBIPL-Expense-' + ($('adminMonth').value || $('month').value || 'Report') + '.xlsx';
   a.click();
 }
 
@@ -853,11 +1378,14 @@ async function loadAllAdminData() {
   }
 }
 
-$('adminMode').onchange = render;
-$('empFilter').onchange = render;
-$('adminMonth').onchange = render;
+['adminMode', 'empFilter', 'adminMonth', 'filterState'].forEach(id => $(id).onchange = render);
+$('filterDistrict').oninput = render;
+['uFilterState', 'uFilterPay'].forEach(id => $(id).onchange = renderReports);
+$('uFilterDistrict').oninput = renderReports;
+
 $('refreshAdmin').onclick = async () => {
   await loadAllAdminData();
+  await loadSharedCategories();
   render();
 };
 
@@ -872,7 +1400,7 @@ let registering = false, regMode = false, working = false;
 function mode(reg) {
   regMode = reg;
   document.querySelectorAll('.reg').forEach(x => x.hidden = !reg);
-  $('authTitle').textContent = reg ? 'Create New Account' : 'Office Expense Login';
+  $('authTitle').textContent = reg ? 'Create JBIPL Account' : 'JBIPL - Expense Login';
   $('signin').textContent = reg ? 'Register' : 'Login';
   $('signup').textContent = reg ? 'Back to login' : 'New account';
   $('forgot').hidden = reg;
@@ -980,8 +1508,8 @@ if (auth) {
       $('name').value = defaultName;
       $('dept').value = d.dept || '';
       $('month').value = d.month || new Date().toISOString().slice(0, 7);
+      $('setEmail').value = u.email;
 
-      // Lock Name & Department for non-admin employees so expenses stay strictly under their registered name
       $('name').readOnly = !isAdmin;
       $('dept').readOnly = !isAdmin && Boolean(d.dept);
 
@@ -1002,6 +1530,8 @@ if (auth) {
       me = null;
       return say('Could not load your data: ' + (e.message || e.code));
     }
+
+    await loadSharedCategories();
 
     $('who').textContent = $('name').value || u.email;
     $('adminBadge').hidden = !isAdmin;

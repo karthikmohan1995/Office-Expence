@@ -58,11 +58,10 @@ body{
   background:var(--bg);
   color:var(--ink);
   font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
-  padding-bottom:42px;
+  padding-bottom:44px;
   transition:background 0.2s,color 0.2s;
 }
 
-/* Adaptive Logo Colors */
 .logo-sub-text{fill:var(--logo-sub)}
 .logo-ring-stroke{stroke:var(--logo-ring)}
 .logo-ring-dot{fill:var(--logo-ring)}
@@ -83,27 +82,10 @@ body{
   gap:12px;
   box-shadow:0 2px 8px rgba(0,0,0,0.04);
 }
-.brand-group{
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
-.brand-divider{
-  width:1px;
-  height:30px;
-  background:var(--line);
-}
-.app-title-wrap{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-.app-title{
-  font-size:17px;
-  font-weight:800;
-  color:var(--ink);
-  letter-spacing:-0.2px;
-}
+.brand-group{display:flex;align-items:center;gap:14px}
+.brand-divider{width:1px;height:30px;background:var(--line)}
+.app-title-wrap{display:flex;align-items:center;gap:8px}
+.app-title{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-0.2px}
 .badge{
   display:inline-flex;
   align-items:center;
@@ -116,14 +98,7 @@ body{
   border-radius:999px;
   letter-spacing:0.4px;
 }
-.app-user{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:13px;
-  font-weight:600;
-  color:var(--ink);
-}
+.app-user{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink)}
 .theme-btn{
   background:var(--head);
   color:var(--ink);
@@ -134,7 +109,7 @@ body{
   font-weight:600;
   cursor:pointer;
 }
-.theme-btn:hover{border-color:var(--main);background:var(--head)}
+.theme-btn:hover{border-color:var(--main)}
 .user-pill{
   background:var(--head);
   border:1px solid var(--line);
@@ -144,12 +119,7 @@ body{
   align-items:center;
   gap:6px;
 }
-.user-dot{
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--main);
-}
+.user-dot{width:8px;height:8px;border-radius:50%;background:var(--main)}
 .btn-logout{
   background:var(--card);
   color:var(--bad);
@@ -163,11 +133,7 @@ body{
 .btn-logout:hover{background:var(--bad-bg)}
 
 /* Segmented Navigation Tabs */
-.nav-wrap{
-  max-width:1160px;
-  margin:18px auto 0;
-  padding:0 16px;
-}
+.nav-wrap{max-width:1180px;margin:18px auto 0;padding:0 16px}
 .nav-tabs{
   display:inline-flex;
   background:var(--head);
@@ -188,17 +154,12 @@ body{
   font-size:13px;
   cursor:pointer;
   white-space:nowrap;
-  transition:all 0.15s;
 }
 .tab-btn:hover{color:var(--ink);background:transparent}
-.tab-btn.active{
-  background:var(--main);
-  color:#ffffff;
-  font-weight:700;
-}
+.tab-btn.active{background:var(--main);color:#ffffff;font-weight:700}
 
-main{max-width:1160px;margin:16px auto;padding:0 16px}
-h2{font-size:15px;margin:0 0 14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+main{max-width:1180px;margin:16px auto;padding:0 16px}
+h2{font-size:15px;margin:0 0 14px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .card{
   background:var(--card);
   border:1px solid var(--line);
@@ -207,15 +168,13 @@ h2{font-size:15px;margin:0 0 14px;font-weight:700;color:var(--ink);display:flex;
   margin-bottom:16px;
   box-shadow:var(--shadow);
 }
-.admin-card{
-  border:1px solid var(--main);
-  border-left:4px solid var(--main);
-}
+.admin-card{border:1px solid var(--main);border-left:4px solid var(--main)}
+.trip-card{border:1px solid var(--line);border-left:4px solid var(--main);background:var(--card)}
 
 /* KPI Summary & Settlement Cards */
 .stats-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
   gap:14px;
   margin-bottom:16px;
 }
@@ -238,13 +197,13 @@ h2{font-size:15px;margin:0 0 14px;font-weight:700;color:var(--ink);display:flex;
 .stat-card.pay-emp::after{background:var(--main)}
 .stat-card.ret-comp::after{background:var(--warn)}
 .stat-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
-.stat-val{font-size:22px;font-weight:800;margin-top:6px;color:var(--ink);letter-spacing:-0.3px}
+.stat-val{font-size:21px;font-weight:800;margin-top:6px;color:var(--ink);letter-spacing:-0.3px}
 .stat-val.green{color:var(--main)}
 .stat-val.warn{color:var(--warn)}
 .stat-sub{font-size:12px;font-weight:600;margin-top:4px;color:var(--muted)}
 
 /* Form Controls */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
 label{display:block;font-weight:600;font-size:12.5px;color:var(--muted)}
 input,select{
   width:100%;
@@ -271,9 +230,9 @@ input[readonly]{
 }
 button{
   font:inherit;
-  font-size:13.5px;
+  font-size:13px;
   font-weight:600;
-  padding:9px 18px;
+  padding:9px 16px;
   border-radius:9px;
   border:1px solid var(--main);
   background:var(--main);
@@ -288,7 +247,7 @@ button.alt:hover{background:var(--head);border-color:var(--main)}
 button.del{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
 td button{padding:4px 10px;margin:2px;font-size:12px;border-radius:7px}
 
-.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
 .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .thumbs div{
   text-align:center;
@@ -302,7 +261,7 @@ td button{padding:4px 10px;margin:2px;font-size:12px;border-radius:7px}
 /* Clean Table */
 .scroll{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;background:var(--card)}
-th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:middle;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:middle;font-size:13px}
 tr:last-child td{border-bottom:0}
 tbody tr:hover{background:var(--head)}
 th{
@@ -330,6 +289,7 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
 }
 .pill.none{background:var(--head);color:var(--muted)}
 .pill.pay{background:rgba(59,130,246,0.14);color:#3b82f6}
+.pill.trip{background:rgba(168,85,247,0.14);color:#9333ea}
 
 .prog-wrap{width:100%;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
 .prog-fill{height:100%;background:var(--main);border-radius:6px}
@@ -349,18 +309,8 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
 .chip button{padding:0 4px;font-size:14px;border:0;background:transparent;color:var(--bad);font-weight:800}
 
 /* Login Card */
-#login{
-  max-width:410px;
-  margin:44px auto;
-  padding:28px 26px;
-  border-radius:18px;
-}
-.login-logo{
-  text-align:center;
-  padding-bottom:14px;
-  border-bottom:1px solid var(--line);
-  margin-bottom:16px;
-}
+#login{max-width:410px;margin:44px auto;padding:28px 26px;border-radius:18px}
+.login-logo{text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
 #login h2{font-size:19px;justify-content:center;margin:0 0 16px}
 #login label{margin-bottom:12px}
 #msg{color:var(--bad);font-weight:600;margin:12px 0 0;font-size:13px;text-align:center}
@@ -384,6 +334,8 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
   background:#f8fafc;
   display:flex;
   justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
   font-weight:700;
   font-size:12px;
 }
@@ -492,21 +444,21 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
   <!-- Segmented Navigation Tabs -->
   <div class="nav-wrap noprint">
     <nav class="nav-tabs">
-      <button class="tab-btn active" data-tab="expensesTab">Expenses &amp; Advance</button>
+      <button class="tab-btn active" data-tab="expensesTab">Trips &amp; Expenses</button>
       <button class="tab-btn" data-tab="reportsTab">Reports &amp; Analytics</button>
       <button class="tab-btn" data-tab="settingsTab">Settings</button>
     </nav>
   </div>
 
   <main>
-    <!-- Admin Control & Filters -->
+    <!-- ==================== ADMIN FILTER PANEL ==================== -->
     <div id="adminPanel" class="card admin-card noprint" hidden>
-      <h2>Admin Control &amp; Filters</h2>
+      <h2>Admin Control &amp; Report Filters</h2>
       <div class="grid">
         <label>View Mode
           <select id="adminMode">
             <option value="all">All Employees (Combined)</option>
-            <option value="mine">My Own Expenses Only</option>
+            <option value="mine">My Own Trips &amp; Expenses</option>
           </select>
         </label>
         <label id="empFilterBox">Employee
@@ -514,8 +466,16 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
             <option value="ALL">All Employees</option>
           </select>
         </label>
-        <label>Month
-          <input id="adminMonth" type="month">
+        <label id="adminTripFilterBox">Filter by Trip
+          <select id="adminTripFilter">
+            <option value="ALL">All Trips</option>
+          </select>
+        </label>
+        <label>From Date
+          <input id="adminFromDate" type="date">
+        </label>
+        <label>To Date
+          <input id="adminToDate" type="date">
         </label>
         <label>State
           <select id="filterState">
@@ -530,49 +490,98 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
       </div>
       <div class="bar">
         <button class="alt" id="refreshAdmin">Refresh All Data</button>
+        <button class="alt" id="clearAdminFilters">Reset Filters</button>
         <span id="adminStatus" style="font-size:12.5px;color:var(--muted)"></span>
       </div>
     </div>
 
-    <!-- ==================== TAB 1: EXPENSES & ADVANCE ==================== -->
+    <!-- ==================== TAB 1: TRIPS & EXPENSES ==================== -->
     <section id="expensesTab">
-      <!-- KPI & Advance Settlement Cards -->
+      <!-- KPI & Settlement Summary Cards -->
       <div class="stats-grid noprint">
         <div class="stat-card">
-          <div class="stat-label">Total Entries / Bills</div>
+          <div class="stat-label">Entries / Bill Copies</div>
           <div class="stat-val" id="statCount">0 / 0</div>
-          <div class="stat-sub">Recorded bills &amp; receipts</div>
+          <div class="stat-sub">Recorded bills in view</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Total Expense Spend</div>
           <div class="stat-val" id="statAmount">₹0.00</div>
-          <div class="stat-sub">Actual trip expenses</div>
+          <div class="stat-sub">Actual expenses incurred</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Trip Advance Received</div>
           <div class="stat-val" id="statAdvance">₹0.00</div>
-          <div class="stat-sub">Advance taken before trip</div>
+          <div class="stat-sub">Advance taken for trip(s)</div>
         </div>
         <div class="stat-card" id="settleCard">
-          <div class="stat-label" id="settleLabel">Net Balance Status</div>
+          <div class="stat-label" id="settleLabel">Settlement Status</div>
           <div class="stat-val green" id="statBalance">₹0.00</div>
-          <div class="stat-sub" id="settleSub">Settled</div>
+          <div class="stat-sub" id="settleSub">Account Settled</div>
         </div>
       </div>
 
-      <!-- Employee Profile & Trip Advance Box -->
-      <div id="profileBox" class="card grid noprint">
-        <label>Employee Name<input id="name" placeholder="Your name"></label>
-        <label>Department<input id="dept" placeholder="Your department"></label>
-        <label>Report Month<input id="month" type="month"></label>
-        <label>Trip Advance Received (₹)<input id="advance" type="number" min="0" step="0.01" placeholder="0.00"></label>
+      <!-- STEP 1: TRIP MANAGEMENT & SELECTION (Shown in Personal / Entry Mode) -->
+      <div id="tripManagerBox" class="card trip-card noprint">
+        <h2>
+          <span>Step 1: Select or Create Official Trip</span>
+          <button type="button" class="alt" id="toggleNewTripBtn">+ New Trip</button>
+        </h2>
+
+        <!-- Employee Info & Active Trip Selector -->
+        <div class="grid">
+          <label>Employee Name<input id="name" readonly></label>
+          <label>Department<input id="dept" readonly></label>
+          <label>Active Trip (Select Trip to Enter Expenses)
+            <select id="activeTripSelect"></select>
+          </label>
+          <label>Selected Trip Advance (₹)
+            <input id="activeTripAdvanceDisplay" readonly>
+          </label>
+        </div>
+
+        <!-- Edit / Delete Selected Trip Controls -->
+        <div class="bar" id="tripActionRow" style="margin-top:10px">
+          <span id="activeTripMeta" style="font-size:12.5px;color:var(--muted);font-weight:600"></span>
+          <button type="button" class="alt" id="editTripBtn" style="padding:5px 12px;font-size:12px" hidden>Edit Trip Details</button>
+          <button type="button" class="del" id="delTripBtn" style="padding:5px 12px;font-size:12px" hidden>Delete Trip</button>
+        </div>
+
+        <!-- Collapsible Create / Edit Trip Form -->
+        <div id="tripFormWrap" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)" hidden>
+          <h2 id="tripFormHeading" style="font-size:14px;color:var(--main)">Create New Trip</h2>
+          <div class="grid">
+            <label>Trip Name / Purpose
+              <input id="tripName" placeholder="e.g. Madurai & Dindigul Audit">
+            </label>
+            <label>Trip Start Date
+              <input id="tripStart" type="date">
+            </label>
+            <label>Trip End Date
+              <input id="tripEnd" type="date">
+            </label>
+            <label>Primary State
+              <select id="tripState"></select>
+            </label>
+            <label>Primary District
+              <select id="tripDistrict"></select>
+            </label>
+            <label>Trip Advance Received (₹)
+              <input id="tripAdvance" type="number" min="0" step="0.01" placeholder="0.00">
+            </label>
+          </div>
+          <div class="bar">
+            <button type="button" id="saveTripBtn">Save Trip</button>
+            <button type="button" class="alt" id="cancelTripBtn">Cancel</button>
+          </div>
+        </div>
       </div>
 
-      <!-- Add / Edit Expense Form -->
+      <!-- STEP 2: ADD / EDIT EXPENSE UNDER SELECTED TRIP -->
       <div id="entryBox" class="card noprint">
-        <h2 id="formTitle">Add New Expense</h2>
+        <h2 id="formTitle">Step 2: Add Expense to Selected Trip</h2>
         <div class="grid">
-          <label>Date<input id="date" type="date"></label>
+          <label>Expense Date<input id="date" type="date"></label>
           <label>Category
             <select id="cat"></select>
           </label>
@@ -586,10 +595,10 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
               <option>Bank Transfer</option>
             </select>
           </label>
-          <label>Trip State
+          <label>Expense State
             <select id="state"></select>
           </label>
-          <label>Trip District (Govt List)
+          <label>Expense District
             <select id="district"></select>
           </label>
           <label>Expense Detail<input id="detail" placeholder="e.g. Bus ticket / Hotel stay"></label>
@@ -604,7 +613,25 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
         </div>
       </div>
 
-      <!-- Expense Table -->
+      <!-- User Date-Range Filter Bar (for Non-Admin Personal Report View) -->
+      <div id="userDateFilterBox" class="card grid noprint">
+        <label>Filter by Trip
+          <select id="uTripFilter">
+            <option value="ALL">All My Trips</option>
+          </select>
+        </label>
+        <label>From Date
+          <input id="uFromDate" type="date">
+        </label>
+        <label>To Date
+          <input id="uToDate" type="date">
+        </label>
+        <div style="display:flex;align-items:flex-end">
+          <button type="button" class="alt" id="uResetDateBtn" style="width:100%">Show All Dates</button>
+        </div>
+      </div>
+
+      <!-- EXPENSE STATEMENT TABLE -->
       <div class="card">
         <div class="printonly">
           <div class="print-header">
@@ -622,7 +649,7 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
               </svg>
             </div>
             <div style="text-align:right">
-              <strong style="font-size:15px">JBIPL - EXPENSE REPORT</strong>
+              <strong style="font-size:15px">JBIPL - TRIP EXPENSE STATEMENT</strong>
             </div>
           </div>
           <p id="info" style="margin:0 0 8px;font-weight:600"></p>
@@ -635,6 +662,7 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
               <th>S.No</th>
               <th>Code</th>
               <th class="empCol" hidden>Employee</th>
+              <th>Trip</th>
               <th>Date</th>
               <th>State / District</th>
               <th>Category</th>
@@ -649,7 +677,7 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
           <tbody id="rows"></tbody>
           <tfoot>
             <tr>
-              <td id="totalColSpan" colspan="8">Total Expense</td>
+              <td id="totalColSpan" colspan="9">Total Expense</td>
               <td class="num" id="total">0.00</td>
               <td></td>
               <td class="noprint actionCol"></td>
@@ -664,9 +692,9 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
         </div>
 
         <div class="bar noprint">
-          <button id="print">Print Report</button>
+          <button id="print">Print Statement</button>
           <button class="alt" id="xlsx">Download Excel</button>
-          <button class="del" id="clear">Delete All</button>
+          <button class="del" id="clear">Delete All Listed</button>
         </div>
       </div>
 
@@ -675,18 +703,30 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
 
     <!-- ==================== TAB 2: REPORTS & ANALYTICS ==================== -->
     <section id="reportsTab" hidden>
+      <!-- Filters for Non-Admin Users on Reports Tab -->
       <div id="userReportFilter" class="card grid noprint">
-        <label>Filter by State
+        <label>Trip
+          <select id="repUserTrip">
+            <option value="ALL">All Trips</option>
+          </select>
+        </label>
+        <label>From Date
+          <input id="repFromDate" type="date">
+        </label>
+        <label>To Date
+          <input id="repToDate" type="date">
+        </label>
+        <label>State
           <select id="uFilterState">
             <option value="ALL">All States</option>
           </select>
         </label>
-        <label>Filter by District
+        <label>District
           <select id="uFilterDistrict">
             <option value="ALL">All Districts</option>
           </select>
         </label>
-        <label>Filter by Payment Mode
+        <label>Payment Mode
           <select id="uFilterPay">
             <option value="ALL">All Payment Modes</option>
             <option>UPI</option>
@@ -813,7 +853,6 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
 const ADMIN_EMAIL = "karthikmohan6473@gmail.com";
 const DEFAULT_CATEGORIES = ["Travel", "Food", "Lodging", "Fuel", "Courier", "Stationery", "Maintenance", "Other"];
 
-// Official Government District Master List by State
 const STATE_DISTRICTS = {
   "Tamil Nadu": [
     "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri",
@@ -866,8 +905,8 @@ const firebaseConfig = {
 };
 
 const $ = id => document.getElementById(id);
-let myList = [], allList = [], allUsers = {}, sharedCats = [...DEFAULT_CATEGORIES];
-let imgs = [], editId = null, me = null, currentUser = null, isAdmin = false, armed = false, busy = 0, pics = {};
+let myTrips = [], allTrips = [], myList = [], allList = [], allUsers = {}, sharedCats = [...DEFAULT_CATEGORIES];
+let imgs = [], editId = null, editTripId = null, me = null, currentUser = null, isAdmin = false, armed = false, busy = 0, pics = {};
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const money = n => Number(n || 0).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -904,12 +943,7 @@ const ALL_DISTRICTS_FLAT = [...new Set(Object.values(STATE_DISTRICTS).flat())].s
 
 function fillDistrictSelect(selectEl, stateVal, includeAllOption = false) {
   const prev = selectEl.value;
-  let list = [];
-  if (stateVal === 'ALL') {
-    list = ALL_DISTRICTS_FLAT;
-  } else {
-    list = STATE_DISTRICTS[stateVal] || [];
-  }
+  const list = stateVal === 'ALL' ? ALL_DISTRICTS_FLAT : (STATE_DISTRICTS[stateVal] || []);
   selectEl.innerHTML = (includeAllOption ? '<option value="ALL">All Districts</option>' : '') +
     list.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
   if ([...selectEl.options].some(o => o.value === prev)) {
@@ -917,16 +951,17 @@ function fillDistrictSelect(selectEl, stateVal, includeAllOption = false) {
   }
 }
 
-// Entry State & District Init
-$('state').innerHTML = ALL_STATES.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+['state', 'tripState'].forEach(id => {
+  $(id).innerHTML = ALL_STATES.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+});
 fillDistrictSelect($('district'), 'Tamil Nadu', false);
+fillDistrictSelect($('tripDistrict'), 'Tamil Nadu', false);
 $('district').value = 'Coimbatore';
+$('tripDistrict').value = 'Coimbatore';
 
-$('state').onchange = () => {
-  fillDistrictSelect($('district'), $('state').value, false);
-};
+$('state').onchange = () => fillDistrictSelect($('district'), $('state').value, false);
+$('tripState').onchange = () => fillDistrictSelect($('tripDistrict'), $('tripState').value, false);
 
-// Filter State & District Init (Admin & User Reports)
 ['filterState', 'uFilterState'].forEach(selId => {
   const el = $(selId);
   ALL_STATES.forEach(st => {
@@ -953,6 +988,178 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   };
 });
 
+// ==================== TRIP MANAGEMENT LOGIC ====================
+function syncTripSelectors() {
+  const prevActive = $('activeTripSelect').value;
+  const sortedMyTrips = [...myTrips].sort((a, b) => (b.startDate || '').localeCompare(a.startDate || ''));
+
+  if (sortedMyTrips.length === 0) {
+    $('activeTripSelect').innerHTML = '<option value="">-- Create a Trip First (+ New Trip) --</option>';
+  } else {
+    $('activeTripSelect').innerHTML = sortedMyTrips.map(t => {
+      const range = t.startDate ? ` (${dmy(t.startDate)} to ${dmy(t.endDate || t.startDate)})` : '';
+      return `<option value="${esc(t.id)}">${esc(t.name)}${range}</option>`;
+    }).join('');
+    if (sortedMyTrips.some(t => t.id === prevActive)) {
+      $('activeTripSelect').value = prevActive;
+    }
+  }
+
+  // User Trip Filter Dropdowns (Expenses Tab & Reports Tab)
+  ['uTripFilter', 'repUserTrip'].forEach(selId => {
+    const el = $(selId);
+    const prev = el.value;
+    el.innerHTML = '<option value="ALL">All My Trips</option>' +
+      sortedMyTrips.map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
+    if ([...el.options].some(o => o.value === prev)) el.value = prev;
+  });
+
+  // Admin Trip Filter Dropdown (Filtered by selected Employee if chosen)
+  const adminTripEl = $('adminTripFilter');
+  const prevAdminTrip = adminTripEl.value;
+  const selEmp = $('empFilter').value;
+  const visibleAdminTrips = [...allTrips]
+    .filter(t => selEmp === 'ALL' || t.uid === selEmp)
+    .sort((a, b) => (b.startDate || '').localeCompare(a.startDate || ''));
+
+  adminTripEl.innerHTML = '<option value="ALL">All Trips</option>' +
+    visibleAdminTrips.map(t => {
+      const empPrefix = selEmp === 'ALL' ? `${t.empName}: ` : '';
+      return `<option value="${esc(t.id)}">${esc(empPrefix + t.name)}</option>`;
+    }).join('');
+  if ([...adminTripEl.options].some(o => o.value === prevAdminTrip)) adminTripEl.value = prevAdminTrip;
+
+  updateActiveTripUI();
+}
+
+function updateActiveTripUI() {
+  const tid = $('activeTripSelect').value;
+  const trip = myTrips.find(t => t.id === tid);
+
+  if (!trip) {
+    $('activeTripAdvanceDisplay').value = '₹0.00';
+    $('activeTripMeta').textContent = 'No trip selected. Click "+ New Trip" to enter trip details & advance first.';
+    $('editTripBtn').hidden = true;
+    $('delTripBtn').hidden = true;
+    return;
+  }
+
+  $('activeTripAdvanceDisplay').value = '₹' + money(trip.advance || 0);
+  $('activeTripMeta').textContent = `Trip Dates: ${dmy(trip.startDate)} to ${dmy(trip.endDate || trip.startDate)} | Location: ${trip.state || ''} - ${trip.district || ''}`;
+  $('editTripBtn').hidden = false;
+  $('delTripBtn').hidden = false;
+
+  // Auto-fill expense state/district/date defaults from selected trip when not editing an expense
+  if (!editId) {
+    if (trip.state) {
+      $('state').value = trip.state;
+      fillDistrictSelect($('district'), trip.state, false);
+    }
+    if (trip.district) $('district').value = trip.district;
+    if (trip.startDate && (!$('date').value || $('date').value < trip.startDate || (trip.endDate && $('date').value > trip.endDate))) {
+      $('date').value = trip.startDate;
+    }
+  }
+}
+
+$('toggleNewTripBtn').onclick = () => {
+  editTripId = null;
+  $('tripFormHeading').textContent = 'Create New Trip';
+  $('saveTripBtn').textContent = 'Save Trip';
+  $('tripName').value = '';
+  const todayStr = new Date().toISOString().slice(0, 10);
+  $('tripStart').value = todayStr;
+  $('tripEnd').value = todayStr;
+  $('tripAdvance').value = '';
+  $('tripFormWrap').hidden = false;
+};
+
+$('editTripBtn').onclick = () => {
+  const trip = myTrips.find(t => t.id === $('activeTripSelect').value);
+  if (!trip) return;
+  editTripId = trip.id;
+  $('tripFormHeading').textContent = 'Edit Trip Details';
+  $('saveTripBtn').textContent = 'Update Trip';
+  $('tripName').value = trip.name || '';
+  $('tripStart').value = trip.startDate || '';
+  $('tripEnd').value = trip.endDate || '';
+  const st = trip.state || 'Tamil Nadu';
+  $('tripState').value = st;
+  fillDistrictSelect($('tripDistrict'), st, false);
+  if (trip.district) $('tripDistrict').value = trip.district;
+  $('tripAdvance').value = trip.advance ?? '';
+  $('tripFormWrap').hidden = false;
+};
+
+$('cancelTripBtn').onclick = () => {
+  editTripId = null;
+  $('tripFormWrap').hidden = true;
+};
+
+$('saveTripBtn').onclick = async () => {
+  const name = $('tripName').value.trim();
+  const startDate = $('tripStart').value;
+  const endDate = $('tripEnd').value || startDate;
+  const advance = parseFloat($('tripAdvance').value) || 0;
+
+  if (!name || !startDate) return alert('Enter Trip Name and Start Date.');
+  if (endDate < startDate) return alert('End Date cannot be earlier than Start Date.');
+
+  const id = editTripId || col('trips').doc().id;
+  const tripObj = {
+    id,
+    uid: currentUser.uid,
+    name,
+    startDate,
+    endDate,
+    state: $('tripState').value,
+    district: $('tripDistrict').value,
+    advance
+  };
+
+  $('saveTripBtn').disabled = true;
+  try {
+    await col('trips').doc(id).set(tripObj);
+    myTrips = myTrips.filter(t => t.id !== id).concat(tripObj);
+    if (isAdmin) await loadAllAdminData();
+    syncTripSelectors();
+    $('activeTripSelect').value = id;
+    $('uTripFilter').value = id;
+    updateActiveTripUI();
+    $('tripFormWrap').hidden = true;
+    editTripId = null;
+    render();
+  } catch (e) {
+    fail(e);
+  }
+  $('saveTripBtn').disabled = false;
+};
+
+$('delTripBtn').onclick = async () => {
+  const tid = $('activeTripSelect').value;
+  const trip = myTrips.find(t => t.id === tid);
+  if (!trip) return;
+  const linkedCount = myList.filter(e => e.tripId === tid).length;
+  if (!confirm(`Delete trip "${trip.name}"? (${linkedCount} expenses linked to this trip will remain unlinked unless deleted).`)) return;
+
+  try {
+    await col('trips').doc(tid).delete();
+    myTrips = myTrips.filter(t => t.id !== tid);
+    if (isAdmin) await loadAllAdminData();
+    syncTripSelectors();
+    render();
+  } catch (e) {
+    fail(e);
+  }
+};
+
+$('activeTripSelect').onchange = () => {
+  updateActiveTripUI();
+  // Automatically filter table to the selected trip when user switches active trip
+  $('uTripFilter').value = $('activeTripSelect').value || 'ALL';
+  render();
+};
+
 // Shared Categories Management
 function syncCategoryUI() {
   const currentVal = $('cat').value;
@@ -976,7 +1183,6 @@ async function loadSharedCategories() {
       sharedCats = [...DEFAULT_CATEGORIES];
     }
   } catch (e) {
-    console.warn('Using default categories:', e);
     sharedCats = [...DEFAULT_CATEGORIES];
   }
   syncCategoryUI();
@@ -1061,31 +1267,47 @@ function getNextBillNo() {
   return 'BILL-' + String(maxNum + 1).padStart(3, '0');
 }
 
-const saveProfile = async () => {
-  if (!me || !currentUser) return;
-  const advVal = parseFloat($('advance').value) || 0;
-  await me.set({
-    name: $('name').value.trim(),
-    dept: $('dept').value.trim(),
-    month: $('month').value,
-    advance: advVal,
-    email: currentUser.email
-  }, { merge: true }).catch(fail);
-  if (isAdmin && allUsers[currentUser.uid]) {
-    allUsers[currentUser.uid].advance = advVal;
-  }
-};
-
-function getActiveAdvance() {
+// Compute Advance based on active filters (Trip / Employee / Date Range)
+function getFilteredAdvance(filteredExpenses) {
   const adminAllView = isAdmin && $('adminMode').value === 'all';
-  if (!adminAllView) {
-    return parseFloat($('advance').value) || 0;
+
+  if (adminAllView) {
+    const selEmp = $('empFilter').value;
+    const selTrip = $('adminTripFilter').value;
+    const fFrom = $('adminFromDate').value;
+    const fTo = $('adminToDate').value;
+
+    if (selTrip !== 'ALL') {
+      const t = allTrips.find(x => x.id === selTrip);
+      return Number((t && t.advance) || 0);
+    }
+
+    return allTrips
+      .filter(t => {
+        if (selEmp !== 'ALL' && t.uid !== selEmp) return false;
+        if (fFrom && (t.endDate || t.startDate) < fFrom) return false;
+        if (fTo && t.startDate > fTo) return false;
+        return true;
+      })
+      .reduce((s, t) => s + Number(t.advance || 0), 0);
+  } else {
+    const selTrip = $('uTripFilter').value;
+    const fFrom = $('uFromDate').value;
+    const fTo = $('uToDate').value;
+
+    if (selTrip !== 'ALL') {
+      const t = myTrips.find(x => x.id === selTrip);
+      return Number((t && t.advance) || 0);
+    }
+
+    return myTrips
+      .filter(t => {
+        if (fFrom && (t.endDate || t.startDate) < fFrom) return false;
+        if (fTo && t.startDate > fTo) return false;
+        return true;
+      })
+      .reduce((s, t) => s + Number(t.advance || 0), 0);
   }
-  const emp = $('empFilter').value;
-  if (emp !== 'ALL') {
-    return Number((allUsers[emp] && allUsers[emp].advance) || 0);
-  }
-  return Object.values(allUsers).reduce((s, u) => s + Number(u.advance || 0), 0);
 }
 
 function getActiveList(forReports = false) {
@@ -1094,26 +1316,38 @@ function getActiveList(forReports = false) {
 
   if (isAdmin) {
     const emp = $('empFilter').value;
-    const mon = $('adminMonth').value;
+    const trp = $('adminTripFilter').value;
+    const fFrom = $('adminFromDate').value;
+    const fTo = $('adminToDate').value;
     const st = $('filterState').value;
     const dist = $('filterDistrict').value;
 
     base = base.filter(e => {
       if (adminAllView && emp !== 'ALL' && e.uid !== emp) return false;
-      if (mon && !(e.date && e.date.startsWith(mon))) return false;
+      if (trp !== 'ALL' && (e.tripId || '') !== trp) return false;
+      if (fFrom && e.date < fFrom) return false;
+      if (fTo && e.date > fTo) return false;
       if (st !== 'ALL' && (e.state || 'Tamil Nadu') !== st) return false;
       if (dist !== 'ALL' && (e.district || '') !== dist) return false;
       return true;
     });
-  } else if (forReports) {
-    const st = $('uFilterState').value;
-    const dist = $('uFilterDistrict').value;
-    const pay = $('uFilterPay').value;
+  } else {
+    const trp = forReports ? $('repUserTrip').value : $('uTripFilter').value;
+    const fFrom = forReports ? $('repFromDate').value : $('uFromDate').value;
+    const fTo = forReports ? $('repToDate').value : $('uToDate').value;
 
     base = base.filter(e => {
-      if (st !== 'ALL' && (e.state || 'Tamil Nadu') !== st) return false;
-      if (dist !== 'ALL' && (e.district || '') !== dist) return false;
-      if (pay !== 'ALL' && (e.payMode || 'UPI') !== pay) return false;
+      if (trp !== 'ALL' && (e.tripId || '') !== trp) return false;
+      if (fFrom && e.date < fFrom) return false;
+      if (fTo && e.date > fTo) return false;
+      if (forReports) {
+        const st = $('uFilterState').value;
+        const dist = $('uFilterDistrict').value;
+        const pay = $('uFilterPay').value;
+        if (st !== 'ALL' && (e.state || 'Tamil Nadu') !== st) return false;
+        if (dist !== 'ALL' && (e.district || '') !== dist) return false;
+        if (pay !== 'ALL' && (e.payMode || 'UPI') !== pay) return false;
+      }
       return true;
     });
   }
@@ -1121,24 +1355,38 @@ function getActiveList(forReports = false) {
   return base.sort((a, b) => a.date.localeCompare(b.date));
 }
 
+function getSubjectNameForSettlement() {
+  const adminAllView = isAdmin && $('adminMode').value === 'all';
+  if (!adminAllView) {
+    return $('name').value.trim() || 'Employee';
+  }
+  const selEmp = $('empFilter').value;
+  if (selEmp !== 'ALL' && allUsers[selEmp]) {
+    return allUsers[selEmp].name || 'Employee';
+  }
+  return 'Employee(s)';
+}
+
 function render() {
   const adminAllView = isAdmin && $('adminMode').value === 'all';
   const activeList = getActiveList(false);
 
-  $('profileBox').hidden = adminAllView;
+  $('tripManagerBox').hidden = adminAllView;
   $('entryBox').hidden = adminAllView;
+  $('userDateFilterBox').hidden = adminAllView;
   $('empFilterBox').hidden = !adminAllView;
   $('clear').hidden = adminAllView;
   $('userReportFilter').hidden = isAdmin;
 
   document.querySelectorAll('.empCol').forEach(el => el.hidden = !adminAllView);
   document.querySelectorAll('.actionCol').forEach(el => el.hidden = adminAllView);
-  $('totalColSpan').colSpan = adminAllView ? 9 : 8;
+  $('totalColSpan').colSpan = adminAllView ? 10 : 9;
 
   const totalAmt = activeList.reduce((s, e) => s + Number(e.amount || 0), 0);
   const totalBills = activeList.reduce((s, e) => s + (e.imgs ? e.imgs.length : 0), 0);
-  const advanceAmt = getActiveAdvance();
+  const advanceAmt = getFilteredAdvance(activeList);
   const netDiff = totalAmt - advanceAmt;
+  const subjectName = getSubjectNameForSettlement();
 
   $('statCount').textContent = `${activeList.length} / ${totalBills}`;
   $('statAmount').textContent = '₹' + money(totalAmt);
@@ -1155,31 +1403,31 @@ function render() {
   let settleTextForPrint = '';
   if (netDiff > 0) {
     settleCard.classList.add('pay-emp');
-    settleLabel.textContent = 'Company to Pay User';
+    settleLabel.textContent = `Payable to ${subjectName}`;
     statBalance.classList.add('green');
     statBalance.textContent = '₹' + money(netDiff);
-    settleSub.textContent = 'Reimbursement payable to employee';
-    settleTextForPrint = `Company to Pay Employee: ₹${money(netDiff)}`;
+    settleSub.textContent = 'Net reimbursement payable by company';
+    settleTextForPrint = `Payable to ${subjectName}: ₹${money(netDiff)}`;
   } else if (netDiff < 0) {
     const retAmt = Math.abs(netDiff);
     settleCard.classList.add('ret-comp');
-    settleLabel.textContent = 'User to Return Company';
+    settleLabel.textContent = `Refundable by ${subjectName}`;
     statBalance.classList.add('warn');
     statBalance.textContent = '₹' + money(retAmt);
-    settleSub.textContent = 'Unspent advance balance to return';
-    settleTextForPrint = `Employee to Return Company: ₹${money(retAmt)}`;
+    settleSub.textContent = 'Unspent advance refundable to company';
+    settleTextForPrint = `Refundable by ${subjectName}: ₹${money(retAmt)}`;
   } else {
-    settleLabel.textContent = 'Net Settlement';
+    settleLabel.textContent = 'Account Settlement';
     statBalance.classList.add('green');
     statBalance.textContent = '₹0.00';
-    settleSub.textContent = 'Fully settled';
-    settleTextForPrint = 'Settled (₹0.00)';
+    settleSub.textContent = 'Account Settled';
+    settleTextForPrint = 'Account Settled: ₹0.00';
   }
 
   $('printSettleSummary').innerHTML = `
     <span>Total Expense: ₹${money(totalAmt)}</span>
-    <span>Trip Advance: ₹${money(advanceAmt)}</span>
-    <span>${settleTextForPrint}</span>
+    <span>Trip Advance Received: ₹${money(advanceAmt)}</span>
+    <span>${esc(settleTextForPrint)}</span>
   `;
 
   if (!editId) {
@@ -1197,11 +1445,13 @@ function render() {
       ? `<span class="pill">Attached (${e.imgs.length})</span>`
       : `<span class="pill none">No bill</span>`;
     const locText = `${esc(e.state || 'Tamil Nadu')}${e.district ? '<br><small style="color:var(--muted)">' + esc(e.district) + '</small>' : ''}`;
+    const tripLabel = e.tripName ? `<span class="pill trip">${esc(e.tripName)}</span>` : `<span class="pill none">General</span>`;
 
     return `<tr>
       <td>${i + 1}</td>
       <td><b>${code(i + 1)}</b></td>
       ${empLabel}
+      <td>${tripLabel}</td>
       <td style="white-space:nowrap">${dmy(e.date)}</td>
       <td>${locText}</td>
       <td>${esc(e.cat)}</td>
@@ -1212,26 +1462,33 @@ function render() {
       <td>${billBadge}</td>
       ${actionCell}
     </tr>`;
-  }).join('') || `<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--muted)">No expenses found for selected filters.</td></tr>`;
+  }).join('') || `<tr><td colspan="13" style="text-align:center;padding:24px;color:var(--muted)">No expenses found for the selected trip or date range.</td></tr>`;
 
   $('total').textContent = money(totalAmt);
 
+  // Build Print Header Summary with Trip & Date Range
   if (adminAllView) {
     const empText = $('empFilter').value === 'ALL' ? 'All Employees' : ($('empFilter').selectedOptions[0]?.text || '');
-    const monText = $('adminMonth').value ? dmy($('adminMonth').value) : 'All Months';
-    const stText = $('filterState').value !== 'ALL' ? ` | State: ${$('filterState').value}` : '';
-    const distText = $('filterDistrict').value !== 'ALL' ? ` | District: ${$('filterDistrict').value}` : '';
-    $('info').textContent = `Employee: ${empText} | Month: ${monText}${stText}${distText}`;
+    const tripText = $('adminTripFilter').value !== 'ALL' ? ` | Trip: ${$('adminTripFilter').selectedOptions[0]?.text || ''}` : '';
+    const dFrom = $('adminFromDate').value ? dmy($('adminFromDate').value) : 'Start';
+    const dTo = $('adminToDate').value ? dmy($('adminToDate').value) : 'Present';
+    const dateRangeStr = ($('adminFromDate').value || $('adminToDate').value) ? ` | Period: ${dFrom} to ${dTo}` : '';
+    $('info').textContent = `Employee: ${empText}${tripText}${dateRangeStr}`;
   } else {
-    $('info').textContent = `Name: ${$('name').value}   |   Department: ${$('dept').value}   |   Month: ${dmy($('month').value)}`;
+    const tripText = $('uTripFilter').value !== 'ALL' ? ` | Trip: ${$('uTripFilter').selectedOptions[0]?.text || ''}` : ' | All Trips';
+    const dFrom = $('uFromDate').value ? dmy($('uFromDate').value) : 'Start';
+    const dTo = $('uToDate').value ? dmy($('uToDate').value) : 'Present';
+    const dateRangeStr = ($('uFromDate').value || $('uToDate').value) ? ` | Period: ${dFrom} to ${dTo}` : '';
+    $('info').textContent = `Employee: ${$('name').value} (${$('dept').value})${tripText}${dateRangeStr}`;
   }
 
   const withImg = activeList.map((e, i) => [e, i + 1]).filter(([e]) => e.imgs && e.imgs.length);
   $('bills').className = withImg.length ? 'has' : '';
   $('bills').innerHTML = '<h2>Bill Copies</h2>' + withImg.map(([e, n]) => {
     const whoStr = adminAllView ? ` [${esc(e.empName || '')}]` : '';
+    const tripStr = e.tripName ? ` | Trip: ${esc(e.tripName)}` : '';
     const locStr = e.district ? ` (${esc(e.state || '')} - ${esc(e.district)})` : '';
-    return `<div class="bill"><p>S.No ${n} | ${code(n)} | Bill: ${esc(e.billno)}${whoStr}${locStr} | ${dmy(e.date)} – ${esc(e.detail)} – ₹${money(e.amount)}</p>${e.imgs.map(id => pics[id] ? `<img src="${pics[id]}" alt="Bill ${code(n)}">` : '').join('')}</div>`;
+    return `<div class="bill"><p>S.No ${n} | ${code(n)} | Bill: ${esc(e.billno)}${whoStr}${tripStr}${locStr} | ${dmy(e.date)} – ${esc(e.detail)} – ₹${money(e.amount)}</p>${e.imgs.map(id => pics[id] ? `<img src="${pics[id]}" alt="Bill ${code(n)}">` : '').join('')}</div>`;
   }).join('');
 
   if (!$('reportsTab').hidden) renderReports();
@@ -1306,7 +1563,7 @@ function reset() {
   thumbs();
   ['detail', 'amount', 'files'].forEach(i => $(i).value = '');
   $('billno').value = getNextBillNo();
-  $('formTitle').textContent = 'Add New Expense';
+  $('formTitle').textContent = 'Step 2: Add Expense to Selected Trip';
   $('save').textContent = 'Save Expense';
 }
 
@@ -1359,14 +1616,25 @@ $('thumbs').onclick = e => {
 };
 
 $('save').onclick = async () => {
+  const selectedTripId = $('activeTripSelect').value;
+  const selectedTrip = myTrips.find(t => t.id === selectedTripId);
+  if (!selectedTrip) {
+    alert('Please select or create a Trip in Step 1 before adding expenses.');
+    $('toggleNewTripBtn').click();
+    return;
+  }
+
   const date = $('date').value, detail = $('detail').value.trim(), amount = parseFloat($('amount').value);
   if (!date || !detail || !(amount >= 0)) return alert('Enter date, detail and amount.');
+
   const id = editId || col('expenses').doc().id, old = myList.find(x => x.id === id);
   const autoBillNo = $('billno').value.trim() || getNextBillNo();
 
   const e = {
     id,
     uid: currentUser.uid,
+    tripId: selectedTrip.id,
+    tripName: selectedTrip.name,
     date,
     cat: $('cat').value,
     payMode: $('payMode').value,
@@ -1424,6 +1692,10 @@ $('rows').onclick = ev => {
     const e = myList.find(x => x.id === edit);
     if (!e) return;
     editId = e.id;
+    if (e.tripId && myTrips.some(t => t.id === e.tripId)) {
+      $('activeTripSelect').value = e.tripId;
+      updateActiveTripUI();
+    }
     imgs = (e.imgs || []).filter(id => pics[id]).map(id => ({ id, src: pics[id] }));
     $('date').value = e.date || '';
     $('cat').value = e.cat || sharedCats[0];
@@ -1443,16 +1715,18 @@ $('rows').onclick = ev => {
 };
 
 $('clear').onclick = () => {
+  const listed = getActiveList(false);
+  if (!listed.length) return;
   if (!armed) {
     armed = true;
     $('clear').textContent = 'Sure? Click again';
     setTimeout(() => {
       armed = false;
-      $('clear').textContent = 'Delete All';
+      $('clear').textContent = 'Delete All Listed';
     }, 3000);
     return;
   }
-  remove([...myList]).then(() => {
+  remove(listed).then(() => {
     reset();
     render();
   }).catch(fail);
@@ -1469,19 +1743,56 @@ async function excel() {
   const ws = wb.addWorksheet('Expenses', { pageSetup: { ...setup } });
 
   const totalAmt = activeList.reduce((t, e) => t + Number(e.amount || 0), 0);
-  const advanceAmt = getActiveAdvance();
+  const advanceAmt = getFilteredAdvance(activeList);
   const netDiff = totalAmt - advanceAmt;
+  const subjectName = getSubjectNameForSettlement();
   const settleStatus = netDiff > 0
-    ? `Company to Pay User: ₹${money(netDiff)}`
+    ? `Payable to ${subjectName}`
     : netDiff < 0
-      ? `User to Return Company: ₹${money(Math.abs(netDiff))}`
-      : 'Settled (₹0.00)';
+      ? `Refundable by ${subjectName}`
+      : 'Account Settled';
 
   if (adminAllView) {
-    ws.columns = [7, 11, 20, 12, 15, 16, 15, 30, 14, 12, 14, 14].map(width => ({ width }));
-    ws.addRow(['JAYACHANDRA FRICTION MANAGEMENT SOLUTIONS — JBIPL - EXPENSE REPORT']).font = { bold: true, size: 14 };
+    ws.columns = [7, 11, 20, 22, 12, 15, 16, 15, 28, 14, 12, 14, 14].map(width => ({ width }));
+    ws.addRow(['JAYACHANDRA FRICTION MANAGEMENT SOLUTIONS — JBIPL - TRIP EXPENSE REPORT']).font = { bold: true, size: 14 };
     const empText = $('empFilter').value === 'ALL' ? 'All Employees' : ($('empFilter').selectedOptions[0]?.text || '');
-    ws.addRow([`Employee: ${empText} | Month: ${$('adminMonth').value || 'All'} | State: ${$('filterState').value} | District: ${$('filterDistrict').value}`]);
+    const tripText = $('adminTripFilter').value !== 'ALL' ? $('adminTripFilter').selectedOptions[0]?.text : 'All Trips';
+    ws.addRow([`Employee: ${empText} | Trip: ${tripText} | Period: ${$('adminFromDate').value || 'Start'} to ${$('adminToDate').value || 'Present'}`]);
+    ws.addRow([]);
+    const line = (values, bold) => {
+      const row = ws.addRow(values);
+      row.eachCell({ includeEmpty: true }, c => {
+        c.border = border;
+        c.alignment = { vertical: 'middle', wrapText: true };
+        if (bold) c.font = { bold: true };
+      });
+      row.getCell(12).numFmt = '#,##0.00';
+    };
+    line(['S.No', 'Code', 'Employee', 'Trip', 'Date', 'State', 'District', 'Category', 'Detail', 'Payment Mode', 'Bill No', 'Amount (₹)', 'Bill'], true);
+    activeList.forEach((e, i) => line([
+      i + 1,
+      code(i + 1),
+      `${e.empName || ''} (${e.empDept || ''})`,
+      e.tripName || 'General',
+      dmy(e.date),
+      e.state || 'Tamil Nadu',
+      e.district || '-',
+      e.cat,
+      e.detail,
+      e.payMode || 'UPI',
+      e.billno,
+      Number(e.amount || 0),
+      e.imgs && e.imgs.length ? 'Attached (' + e.imgs.length + ')' : 'No bill'
+    ]));
+    const last = 4 + activeList.length;
+    line(['', '', '', '', '', '', '', '', '', '', 'Total Spend', activeList.length ? { formula: `SUM(L5:L${last})`, result: totalAmt } : 0, ''], true);
+    line(['', '', '', '', '', '', '', '', '', '', 'Trip Advance', advanceAmt, ''], true);
+    line(['', '', '', '', '', '', '', '', '', '', settleStatus, Math.abs(netDiff), ''], true);
+  } else {
+    ws.columns = [7, 11, 22, 12, 15, 16, 15, 30, 14, 12, 14, 14].map(width => ({ width }));
+    ws.addRow(['JAYACHANDRA FRICTION MANAGEMENT SOLUTIONS — JBIPL - TRIP EXPENSE REPORT']).font = { bold: true, size: 14 };
+    const tripText = $('uTripFilter').value !== 'ALL' ? $('uTripFilter').selectedOptions[0]?.text : 'All Trips';
+    ws.addRow([`Name: ${$('name').value} | Dept: ${$('dept').value} | Trip: ${tripText} | Period: ${$('uFromDate').value || 'Start'} to ${$('uToDate').value || 'Present'}`]);
     ws.addRow([]);
     const line = (values, bold) => {
       const row = ws.addRow(values);
@@ -1492,11 +1803,11 @@ async function excel() {
       });
       row.getCell(11).numFmt = '#,##0.00';
     };
-    line(['S.No', 'Code', 'Employee', 'Date', 'State', 'District', 'Category', 'Detail', 'Payment Mode', 'Bill No', 'Amount (₹)', 'Bill'], true);
+    line(['S.No', 'Code', 'Trip', 'Date', 'State', 'District', 'Category', 'Detail', 'Payment Mode', 'Bill No', 'Amount (₹)', 'Bill'], true);
     activeList.forEach((e, i) => line([
       i + 1,
       code(i + 1),
-      `${e.empName || ''} (${e.empDept || ''})`,
+      e.tripName || 'General',
       dmy(e.date),
       e.state || 'Tamil Nadu',
       e.district || '-',
@@ -1511,38 +1822,6 @@ async function excel() {
     line(['', '', '', '', '', '', '', '', '', 'Total Spend', activeList.length ? { formula: `SUM(K5:K${last})`, result: totalAmt } : 0, ''], true);
     line(['', '', '', '', '', '', '', '', '', 'Trip Advance', advanceAmt, ''], true);
     line(['', '', '', '', '', '', '', '', '', settleStatus, Math.abs(netDiff), ''], true);
-  } else {
-    ws.columns = [7, 11, 12, 15, 16, 15, 32, 14, 12, 14, 14].map(width => ({ width }));
-    ws.addRow(['JAYACHANDRA FRICTION MANAGEMENT SOLUTIONS — JBIPL - EXPENSE REPORT']).font = { bold: true, size: 14 };
-    ws.addRow([`Name: ${$('name').value}   Department: ${$('dept').value}   Month: ${$('month').value}`]);
-    ws.addRow([]);
-    const line = (values, bold) => {
-      const row = ws.addRow(values);
-      row.eachCell({ includeEmpty: true }, c => {
-        c.border = border;
-        c.alignment = { vertical: 'middle', wrapText: true };
-        if (bold) c.font = { bold: true };
-      });
-      row.getCell(10).numFmt = '#,##0.00';
-    };
-    line(['S.No', 'Code', 'Date', 'State', 'District', 'Category', 'Detail', 'Payment Mode', 'Bill No', 'Amount (₹)', 'Bill'], true);
-    activeList.forEach((e, i) => line([
-      i + 1,
-      code(i + 1),
-      dmy(e.date),
-      e.state || 'Tamil Nadu',
-      e.district || '-',
-      e.cat,
-      e.detail,
-      e.payMode || 'UPI',
-      e.billno,
-      Number(e.amount || 0),
-      e.imgs && e.imgs.length ? 'Attached (' + e.imgs.length + ')' : 'No bill'
-    ]));
-    const last = 4 + activeList.length;
-    line(['', '', '', '', '', '', '', '', 'Total Spend', activeList.length ? { formula: `SUM(J5:J${last})`, result: totalAmt } : 0, ''], true);
-    line(['', '', '', '', '', '', '', '', 'Trip Advance', advanceAmt, ''], true);
-    line(['', '', '', '', '', '', '', '', settleStatus, Math.abs(netDiff), ''], true);
   }
 
   ws.addRow([]);
@@ -1570,8 +1849,9 @@ async function excel() {
         headRow.height = 28;
         const headCell = bs.getCell(currentRow, 1);
         const empPrefix = adminAllView ? `${e.empName || ''} | ` : '';
+        const tripPrefix = e.tripName ? `${e.tripName} | ` : '';
         const locPrefix = e.district ? `${e.state || ''} (${e.district}) | ` : '';
-        headCell.value = `S.No ${i + 1} | ${code(i + 1)} | Bill: ${e.billno || '-'} | ${empPrefix}${locPrefix}${dmy(e.date)} | ${e.detail} | ${e.payMode || 'UPI'} | ₹${money(e.amount)} (Photo ${k + 1}/${e.imgs.length})`;
+        headCell.value = `S.No ${i + 1} | ${code(i + 1)} | Bill: ${e.billno || '-'} | ${empPrefix}${tripPrefix}${locPrefix}${dmy(e.date)} | ${e.detail} | ₹${money(e.amount)} (${k + 1}/${e.imgs.length})`;
         headCell.font = { bold: true, size: 10.5, color: { argb: 'FF2E9E44' } };
         headCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEAF6ED' } };
         headCell.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
@@ -1600,7 +1880,7 @@ async function excel() {
 
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-  a.download = 'JBIPL-Expense-' + ($('adminMonth').value || $('month').value || 'Report') + '.xlsx';
+  a.download = 'JBIPL-Trip-Expense-Report.xlsx';
   a.click();
 }
 
@@ -1609,17 +1889,11 @@ $('xlsx').onclick = () => excel().catch(e => {
   alert('Excel download failed. Check your internet and reload.');
 });
 
-['name', 'dept', 'month', 'advance'].forEach(i => $(i).onchange = async () => {
-  await saveProfile();
-  render();
-});
-$('advance').oninput = render;
-
 $('date').valueAsDate = new Date();
 
 async function loadAllAdminData() {
   if (!isAdmin) return;
-  $('adminStatus').textContent = 'Loading all employee records...';
+  $('adminStatus').textContent = 'Loading all employee trips & expenses...';
   try {
     const usersSnap = await db.collection('users').get();
     allUsers = {};
@@ -1637,48 +1911,95 @@ async function loadAllAdminData() {
     });
     if ([...empSelect.options].some(o => o.value === prevVal)) empSelect.value = prevVal;
 
-    const expSnap = await db.collectionGroup('expenses').get();
-    const tempAll = [];
-    expSnap.forEach(doc => {
+    const [tripsSnap, expSnap, imgSnap] = await Promise.all([
+      db.collectionGroup('trips').get(),
+      db.collectionGroup('expenses').get(),
+      db.collectionGroup('images').get()
+    ]);
+
+    const tempTrips = [];
+    tripsSnap.forEach(doc => {
       const uid = doc.ref.parent.parent ? doc.ref.parent.parent.id : '';
       const uInfo = allUsers[uid] || {};
-      tempAll.push({
+      tempTrips.push({
         ...doc.data(),
         uid,
         empName: uInfo.name || uInfo.email || 'Unknown',
         empDept: uInfo.dept || ''
       });
     });
+    allTrips = tempTrips;
+
+    const tripLookup = {};
+    allTrips.forEach(t => tripLookup[t.id] = t.name);
+
+    const tempAll = [];
+    expSnap.forEach(doc => {
+      const uid = doc.ref.parent.parent ? doc.ref.parent.parent.id : '';
+      const uInfo = allUsers[uid] || {};
+      const ed = doc.data();
+      tempAll.push({
+        ...ed,
+        uid,
+        tripName: ed.tripName || tripLookup[ed.tripId] || '',
+        empName: uInfo.name || uInfo.email || 'Unknown',
+        empDept: uInfo.dept || ''
+      });
+    });
     allList = tempAll;
 
-    const imgSnap = await db.collectionGroup('images').get();
     imgSnap.forEach(doc => {
       if (doc.data() && doc.data().data) {
         pics[doc.id] = doc.data().data;
       }
     });
 
-    $('adminStatus').textContent = `Loaded ${usersSnap.size} employees & ${allList.length} expenses.`;
+    syncTripSelectors();
+    $('adminStatus').textContent = `Loaded ${usersSnap.size} employees, ${allTrips.length} trips & ${allList.length} expenses.`;
   } catch (e) {
     console.error(e);
     $('adminStatus').textContent = 'Admin load error: ' + (e.message || e.code);
   }
 }
 
-// Cascading State -> District Filter Handlers
+// Filter Handlers
 $('filterState').onchange = () => {
   fillDistrictSelect($('filterDistrict'), $('filterState').value, true);
   $('filterDistrict').value = 'ALL';
   render();
 };
-['adminMode', 'empFilter', 'adminMonth', 'filterDistrict'].forEach(id => $(id).onchange = render);
+$('empFilter').onchange = () => {
+  syncTripSelectors();
+  render();
+};
+['adminMode', 'adminTripFilter', 'adminFromDate', 'adminToDate', 'filterDistrict'].forEach(id => $(id).onchange = render);
+
+$('clearAdminFilters').onclick = () => {
+  $('empFilter').value = 'ALL';
+  syncTripSelectors();
+  $('adminTripFilter').value = 'ALL';
+  $('adminFromDate').value = '';
+  $('adminToDate').value = '';
+  $('filterState').value = 'ALL';
+  fillDistrictSelect($('filterDistrict'), 'ALL', true);
+  $('filterDistrict').value = 'ALL';
+  render();
+};
+
+['uTripFilter', 'uFromDate', 'uToDate'].forEach(id => $(id).onchange = render);
+$('uResetDateBtn').onclick = () => {
+  $('uTripFilter').value = 'ALL';
+  $('uFromDate').value = '';
+  $('uToDate').value = '';
+  render();
+};
 
 $('uFilterState').onchange = () => {
   fillDistrictSelect($('uFilterDistrict'), $('uFilterState').value, true);
   $('uFilterDistrict').value = 'ALL';
   renderReports();
 };
-['uFilterDistrict', 'uFilterPay'].forEach(id => $(id).onchange = renderReports);
+['repUserTrip', 'repFromDate', 'repToDate', 'uFilterDistrict', 'uFilterPay'].forEach(id => $(id).onchange = renderReports);
 
 $('refreshAdmin').onclick = async () => {
   await loadAllAdminData();
@@ -1686,6 +2007,7 @@ $('refreshAdmin').onclick = async () => {
   render();
 };
 
+// Auth Handling
 const say = (m, ok = false) => {
   $('msg').className = ok ? 'ok' : '';
   $('msg').textContent = m;
@@ -1749,9 +2071,7 @@ async function go(reset) {
         await db.collection('users').doc(cred.user.uid).set({
           name,
           dept,
-          email,
-          advance: 0,
-          month: new Date().toISOString().slice(0, 7)
+          email
         });
         await auth.signOut();
         registering = false;
@@ -1795,8 +2115,9 @@ if (auth) {
     me = db.collection('users').doc(u.uid);
 
     try {
-      const [p, ex, im] = await Promise.all([
+      const [p, tr, ex, im] = await Promise.all([
         me.get(),
+        col('trips').get(),
         col('expenses').get(),
         col('images').get()
       ]);
@@ -1804,13 +2125,9 @@ if (auth) {
       const defaultName = d.name || u.email.split('@')[0];
       $('name').value = defaultName;
       $('dept').value = d.dept || '';
-      $('month').value = d.month || new Date().toISOString().slice(0, 7);
-      $('advance').value = d.advance || '';
       $('setEmail').value = u.email;
 
-      $('name').readOnly = !isAdmin;
-      $('dept').readOnly = !isAdmin && Boolean(d.dept);
-
+      myTrips = tr.docs.map(x => ({ ...x.data(), uid: u.uid }));
       myList = ex.docs.map(x => ({ ...x.data(), uid: u.uid }));
       im.docs.forEach(x => {
         if (x.data() && x.data().data) pics[x.id] = x.data().data;
@@ -1820,8 +2137,6 @@ if (auth) {
         await me.set({
           name: defaultName,
           dept: d.dept || '',
-          month: $('month').value,
-          advance: Number(d.advance || 0),
           email: u.email
         }, { merge: true });
       }
@@ -1831,6 +2146,7 @@ if (auth) {
     }
 
     await loadSharedCategories();
+    syncTripSelectors();
 
     $('who').textContent = $('name').value || u.email;
     $('adminBadge').hidden = !isAdmin;

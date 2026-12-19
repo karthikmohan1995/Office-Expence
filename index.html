@@ -1582,23 +1582,37 @@ function render() {
 
   $('total').textContent = money(totalAmt);
 
-  // Print Header Right-Side Sub-info with City & State
-  const locList = [...new Set(activeList.map(e => `${e.district ? e.district + ', ' : ''}${e.state || 'Tamil Nadu'}`))];
-  const locSummary = locList.length ? ` | Location: ${locList.join(' / ')}` : '';
-
+  // Print Header Right-Side Sub-info: Show only the selected Trip's primary location
+  let locSummary = '';
   if (adminAllView) {
+    const selTripId = $('adminTripFilter').value;
+    if (selTripId !== 'ALL') {
+      const selTrip = allTrips.find(t => t.id === selTripId);
+      if (selTrip && (selTrip.district || selTrip.state)) {
+        const locPart = [selTrip.district, selTrip.state].filter(Boolean).join(', ');
+        locSummary = ` | Location: ${locPart}`;
+      }
+    }
     const empText = $('empFilter').value === 'ALL' ? 'All Employees' : ($('empFilter').selectedOptions[0]?.text || '');
     const tripOpt = $('adminTripFilter').selectedOptions[0];
-    const tripRawName = tripOpt && $('adminTripFilter').value !== 'ALL' ? (tripOpt.dataset.tripname || tripOpt.text) : 'All Trips';
+    const tripRawName = tripOpt && selTripId !== 'ALL' ? (tripOpt.dataset.tripname || tripOpt.text) : 'All Trips';
     const dFrom = $('adminFromDate').value ? dmy($('adminFromDate').value) : '';
     const dTo = $('adminToDate').value ? dmy($('adminToDate').value) : '';
     const periodStr = (dFrom || dTo) ? ` (${dFrom || 'Start'} to ${dTo || 'Present'})` : '';
     $('info').textContent = `Employee: ${empText} | Trip: ${tripRawName}${locSummary}${periodStr}`;
   } else {
+    const selTripId = $('uTripFilter').value;
+    if (selTripId !== 'ALL') {
+      const selTrip = myTrips.find(t => t.id === selTripId);
+      if (selTrip && (selTrip.district || selTrip.state)) {
+        const locPart = [selTrip.district, selTrip.state].filter(Boolean).join(', ');
+        locSummary = ` | Location: ${locPart}`;
+      }
+    }
     const empNameVal = $('name').value.trim();
     const empDeptVal = $('dept').value.trim();
     const empPart = empDeptVal ? `${empNameVal} (${empDeptVal})` : empNameVal;
-    const tripText = $('uTripFilter').value !== 'ALL' ? ($('uTripFilter').selectedOptions[0]?.text || '') : 'All Trips';
+    const tripText = selTripId !== 'ALL' ? ($('uTripFilter').selectedOptions[0]?.text || '') : 'All Trips';
     const dFrom = $('uFromDate').value ? dmy($('uFromDate').value) : '';
     const dTo = $('uToDate').value ? dmy($('uToDate').value) : '';
     const periodStr = (dFrom || dTo) ? ` (${dFrom || 'Start'} to ${dTo || 'Present'})` : '';

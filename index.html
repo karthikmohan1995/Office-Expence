@@ -376,7 +376,7 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
   margin:0;
 }
 @media print{
-  #login,.app-bar,.nav-wrap,.noprint{display:none!important}
+  #login,.app-bar,.nav-wrap,.noprint,.empCol{display:none!important}
   .printonly:not([hidden]){display:block!important}
   html,body{
     width:210mm!important;
@@ -389,25 +389,9 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
     print-color-adjust:exact;
     box-sizing:border-box!important;
   }
-  main{
-    width:100%!important;
-    max-width:100%!important;
-    margin:0!important;
-    padding:0!important;
-  }
-  .card{
-    background:#fff!important;
-    border:0!important;
-    padding:0!important;
-    margin:0!important;
-    box-shadow:none!important;
-  }
-  .scroll{
-    overflow:visible!important;
-    border:1px solid #475569!important;
-    border-radius:0!important;
-    width:100%!important;
-  }
+  main{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+  .card{background:#fff!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+  .scroll{overflow:visible!important;border:1px solid #475569!important;border-radius:0!important;width:100%!important}
   table{
     width:100%!important;
     table-layout:fixed!important;
@@ -417,20 +401,22 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
   }
   th,td{
     border:1px solid #64748b!important;
-    padding:5px 4px!important;
+    padding:6px 5px!important;
     color:#000!important;
     background:#fff!important;
     font-size:10.5px!important;
-    line-height:1.3!important;
+    line-height:1.35!important;
     word-break:normal!important;
     overflow-wrap:break-word!important;
     vertical-align:middle!important;
+    white-space:normal!important;
   }
   th{
     background:#e2e8f0!important;
     font-weight:700!important;
     font-size:9.5px!important;
-    white-space:normal!important;
+    letter-spacing:0.2px!important;
+    text-align:center!important;
   }
   tfoot td{
     background:#e2e8f0!important;
@@ -438,31 +424,29 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
     font-size:11px!important;
   }
 
-  /* Balanced column widths so nothing overflows or cuts off */
+  /* Total = 100% (Employee & State/District hidden in print) */
   th:nth-child(1), td:nth-child(1){ width:5%; text-align:center; }    /* S.No */
-  th:nth-child(2), td:nth-child(2){ width:8%; white-space:nowrap; }   /* Code */
-  th.empCol, td.empCol{ width:13%; }                                  /* Employee */
-  th:nth-child(4), td:nth-child(4){ width:14%; }                      /* Trip */
-  th:nth-child(5), td:nth-child(5){ width:10%; white-space:nowrap; }  /* Date */
-  /* 6th column (State/District) is hidden via .noprint */
-  th:nth-child(7), td:nth-child(7){ width:8%; }                       /* Category */
-  th:nth-child(8), td:nth-child(8){ width:15%; }                      /* Detail */
-  th:nth-child(9), td:nth-child(9){ width:6%; text-align:center; }    /* Payment */
-  th:nth-child(10), td:nth-child(10){ width:7%; white-space:nowrap; } /* Bill No */
-  th:nth-child(11), td:nth-child(11){ width:8%; }                     /* Amount */
-  th:nth-child(12), td:nth-child(12){ width:6%; text-align:center; }  /* Bill */
+  th:nth-child(2), td:nth-child(2){ width:8.5%; text-align:center; }  /* Code */
+  th:nth-child(4), td:nth-child(4){ width:14.5%; }                    /* Trip */
+  th:nth-child(5), td:nth-child(5){ width:10.5%; text-align:center; } /* Date */
+  th:nth-child(7), td:nth-child(7){ width:9.5%; text-align:center; }  /* Category */
+  th:nth-child(8), td:nth-child(8){ width:17%; }                      /* Detail */
+  th:nth-child(9), td:nth-child(9){ width:8.5%; text-align:center; }  /* Payment */
+  th:nth-child(10), td:nth-child(10){ width:8.5%; text-align:center; }/* Bill No */
+  th:nth-child(11), td:nth-child(11){ width:10%; }                    /* Amount */
+  th:nth-child(12), td:nth-child(12){ width:8%; text-align:center; }  /* Bill */
 
-  .num{
-    white-space:nowrap!important;
-    text-align:right!important;
-  }
+  .num{text-align:right!important;white-space:nowrap!important}
   .pill{
+    display:inline!important;
     border:0!important;
     padding:0!important;
     background:transparent!important;
     color:#000!important;
     font-weight:600!important;
-    font-size:10px!important;
+    font-size:10.5px!important;
+    white-space:normal!important;
+    overflow-wrap:break-word!important;
   }
   thead{display:table-header-group}
   tfoot{display:table-row-group}
@@ -484,34 +468,10 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
     padding-top:4mm;
     align-items:start;
   }
-  #bills.has > h2{
-    grid-column:1 / -1;
-    margin:0 0 4px;
-    font-size:13px;
-  }
-  .bill{
-    break-inside:avoid;
-    border:1px solid #64748b;
-    padding:6px;
-    text-align:center;
-  }
-  .bill p{
-    margin:0 0 6px;
-    font-weight:700;
-    font-size:9.5px;
-    text-align:left;
-    border-bottom:1px solid #cbd5e1;
-    padding-bottom:4px;
-  }
-  .bill img{
-    display:block;
-    max-width:100%;
-    max-height:112mm;
-    width:auto;
-    height:auto;
-    margin:0 auto 4px;
-    object-fit:contain;
-  }
+  #bills.has > h2{grid-column:1 / -1;margin:0 0 4px;font-size:13px}
+  .bill{break-inside:avoid;border:1px solid #64748b;padding:6px;text-align:center}
+  .bill p{margin:0 0 6px;font-weight:700;font-size:9.5px;text-align:left;border-bottom:1px solid #cbd5e1;padding-bottom:4px}
+  .bill img{display:block;max-width:100%;max-height:112mm;width:auto;height:auto;margin:0 auto 4px;object-fit:contain}
 }
 </style>
 </head>
@@ -1891,10 +1851,9 @@ $('clear').onclick = () => {
   }).catch(fail);
 };
 
-// Adjust colspan dynamically for Print so Total aligns cleanly with Amount column
+// Always use colspan 8 in Print mode (Employee & State/District columns are hidden)
 window.addEventListener('beforeprint', () => {
-  const adminAllView = isAdmin && $('adminMode').value === 'all';
-  $('totalColSpan').colSpan = adminAllView ? 9 : 8;
+  $('totalColSpan').colSpan = 8;
 });
 window.addEventListener('afterprint', () => {
   const adminAllView = isAdmin && $('adminMode').value === 'all';

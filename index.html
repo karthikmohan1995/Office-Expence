@@ -352,7 +352,7 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
   letter-spacing:0.4px;
 }
 .print-sub-info{
-  font-size:13px;
+  font-size:12.5px;
   font-weight:700;
   color:#1e293b;
   margin:0;
@@ -370,20 +370,21 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
   font-size:11.5px;
 }
 
-/* Remove browser header/footer & set exact A4 0.5 inch (12.7mm) left/right space */
+/* Remove browser header/footer & set equal small left/right space */
 @page{
   size:A4 portrait;
   margin:0;
 }
 @media print{
-  #login,.app-bar,.nav-wrap,.noprint,.empCol{display:none!important}
+  #login,.app-bar,.nav-wrap,.noprint,.empCol,.tripCol{display:none!important}
   .printonly:not([hidden]){display:block!important}
   html,body{
-    width:210mm!important;
+    width:100%!important;
+    max-width:100%!important;
     background:#fff!important;
     color:#000!important;
     margin:0!important;
-    padding:10mm 12.7mm!important; /* Top/Bottom 10mm, Left/Right 0.5 inch */
+    padding:8mm 7mm!important;
     font-size:11px!important;
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
@@ -424,15 +425,14 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
     font-size:11px!important;
   }
 
-  /* Total = 100% (Employee & State/District hidden in print) */
-  th:nth-child(1), td:nth-child(1){ width:5%; text-align:center; }    /* S.No */
-  th:nth-child(2), td:nth-child(2){ width:8.5%; text-align:center; }  /* Code */
-  th:nth-child(4), td:nth-child(4){ width:14.5%; }                    /* Trip */
-  th:nth-child(5), td:nth-child(5){ width:10.5%; text-align:center; } /* Date */
-  th:nth-child(7), td:nth-child(7){ width:9.5%; text-align:center; }  /* Category */
-  th:nth-child(8), td:nth-child(8){ width:17%; }                      /* Detail */
-  th:nth-child(9), td:nth-child(9){ width:8.5%; text-align:center; }  /* Payment */
-  th:nth-child(10), td:nth-child(10){ width:8.5%; text-align:center; }/* Bill No */
+  /* Total = 100% (Employee, Trip & State/District hidden in print) */
+  th:nth-child(1), td:nth-child(1){ width:5.5%; text-align:center; }  /* S.No */
+  th:nth-child(2), td:nth-child(2){ width:9.5%; text-align:center; }  /* Code */
+  th:nth-child(5), td:nth-child(5){ width:11%; text-align:center; }   /* Date */
+  th:nth-child(7), td:nth-child(7){ width:10.5%; text-align:center; } /* Category */
+  th:nth-child(8), td:nth-child(8){ width:27.5%; }                    /* Detail */
+  th:nth-child(9), td:nth-child(9){ width:9%; text-align:center; }    /* Payment */
+  th:nth-child(10), td:nth-child(10){ width:9%; text-align:center; }  /* Bill No */
   th:nth-child(11), td:nth-child(11){ width:10%; }                    /* Amount */
   th:nth-child(12), td:nth-child(12){ width:8%; text-align:center; }  /* Bill */
 
@@ -773,7 +773,7 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
               <th>S.No</th>
               <th>Code</th>
               <th class="empCol" hidden>Employee</th>
-              <th>Trip</th>
+              <th class="tripCol">Trip</th>
               <th>Date</th>
               <th class="noprint">State / District</th>
               <th>Category</th>
@@ -788,7 +788,7 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
           <tbody id="rows"></tbody>
           <tfoot>
             <tr>
-              <td id="totalColSpan" colspan="8">Total Expense</td>
+              <td id="totalColSpan" colspan="9">Total Expense</td>
               <td class="num" id="total">0.00</td>
               <td></td>
               <td class="noprint actionCol"></td>
@@ -1023,7 +1023,7 @@ const money = n => Number(n || 0).toLocaleString('en-IN', {minimumFractionDigits
 const dmy = d => d ? d.split('-').reverse().join('-') : '';
 const code = n => 'EXP-' + String(n).padStart(3, '0');
 
-// Open Calendar Picker directly whenever user clicks any Date input or its label
+// Open Calendar Picker directly whenever user clicks any Date input
 document.querySelectorAll('input[type="date"]').forEach(inp => {
   const openCal = () => {
     if (typeof inp.showPicker === 'function') {
@@ -1567,7 +1567,7 @@ function render() {
       <td>${i + 1}</td>
       <td><b>${code(i + 1)}</b></td>
       ${empLabel}
-      <td>${tripLabel}</td>
+      <td class="tripCol">${tripLabel}</td>
       <td style="white-space:nowrap">${dmy(e.date)}</td>
       <td class="noprint">${locText}</td>
       <td>${esc(e.cat)}</td>
@@ -1582,7 +1582,10 @@ function render() {
 
   $('total').textContent = money(totalAmt);
 
-  // Print Header Right-Side Sub-info: "Employee: Karthik M (EDP) | Trip: CBE"
+  // Print Header Right-Side Sub-info with City & State
+  const locList = [...new Set(activeList.map(e => `${e.district ? e.district + ', ' : ''}${e.state || 'Tamil Nadu'}`))];
+  const locSummary = locList.length ? ` | Location: ${locList.join(' / ')}` : '';
+
   if (adminAllView) {
     const empText = $('empFilter').value === 'ALL' ? 'All Employees' : ($('empFilter').selectedOptions[0]?.text || '');
     const tripOpt = $('adminTripFilter').selectedOptions[0];
@@ -1590,7 +1593,7 @@ function render() {
     const dFrom = $('adminFromDate').value ? dmy($('adminFromDate').value) : '';
     const dTo = $('adminToDate').value ? dmy($('adminToDate').value) : '';
     const periodStr = (dFrom || dTo) ? ` (${dFrom || 'Start'} to ${dTo || 'Present'})` : '';
-    $('info').textContent = `Employee: ${empText} | Trip: ${tripRawName}${periodStr}`;
+    $('info').textContent = `Employee: ${empText} | Trip: ${tripRawName}${locSummary}${periodStr}`;
   } else {
     const empNameVal = $('name').value.trim();
     const empDeptVal = $('dept').value.trim();
@@ -1599,7 +1602,7 @@ function render() {
     const dFrom = $('uFromDate').value ? dmy($('uFromDate').value) : '';
     const dTo = $('uToDate').value ? dmy($('uToDate').value) : '';
     const periodStr = (dFrom || dTo) ? ` (${dFrom || 'Start'} to ${dTo || 'Present'})` : '';
-    $('info').textContent = `Employee: ${empPart} | Trip: ${tripText}${periodStr}`;
+    $('info').textContent = `Employee: ${empPart} | Trip: ${tripText}${locSummary}${periodStr}`;
   }
 
   const withImg = activeList.map((e, i) => [e, i + 1]).filter(([e]) => e.imgs && e.imgs.length);
@@ -1851,9 +1854,9 @@ $('clear').onclick = () => {
   }).catch(fail);
 };
 
-// Always use colspan 8 in Print mode (Employee & State/District columns are hidden)
+// Always use colspan 7 in Print mode (Employee, Trip & State/District columns are hidden)
 window.addEventListener('beforeprint', () => {
-  $('totalColSpan').colSpan = 8;
+  $('totalColSpan').colSpan = 7;
 });
 window.addEventListener('afterprint', () => {
   const adminAllView = isAdmin && $('adminMode').value === 'all';

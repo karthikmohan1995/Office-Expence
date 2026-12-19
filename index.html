@@ -406,10 +406,44 @@ tfoot td{font-weight:800;background:var(--head);border-top:2px solid var(--line)
   tfoot{display:table-row-group}
   tr{break-inside:avoid}
   .sign{display:flex;justify-content:space-between;margin-top:42px;font-weight:700;font-size:11px}
-  #bills.has{display:block;break-before:page;padding-top:4mm}
-  .bill{break-inside:avoid;border:1px solid #64748b;padding:8px;margin-bottom:10px}
-  .bill p{margin:0 0 6px;font-weight:700;font-size:11px}
-  .bill img{max-width:100%;max-height:110mm;margin:0 6px 6px 0;vertical-align:top}
+
+  /* 2-Column Grid for Bill Copies (4 Bills per A4 Page) */
+  #bills.has{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    break-before:page;
+    padding-top:4mm;
+    align-items:start;
+  }
+  #bills.has > h2{
+    grid-column:1 / -1;
+    margin:0 0 4px;
+    font-size:13px;
+  }
+  .bill{
+    break-inside:avoid;
+    border:1px solid #64748b;
+    padding:6px;
+    text-align:center;
+  }
+  .bill p{
+    margin:0 0 6px;
+    font-weight:700;
+    font-size:9.5px;
+    text-align:left;
+    border-bottom:1px solid #cbd5e1;
+    padding-bottom:4px;
+  }
+  .bill img{
+    display:block;
+    max-width:100%;
+    max-height:112mm;
+    width:auto;
+    height:auto;
+    margin:0 auto 4px;
+    object-fit:contain;
+  }
 }
 </style>
 </head>
@@ -1434,8 +1468,6 @@ function render() {
 
   document.querySelectorAll('.empCol').forEach(el => el.hidden = !adminAllView);
   document.querySelectorAll('.actionCol').forEach(el => el.hidden = adminAllView);
-  // Footer colspan excludes the noprint State/District column during print via CSS,
-  // and matches screen columns (S.No, Code, [Emp], Trip, Date, State/Dist, Cat, Detail, Payment, BillNo = 9 or 10)
   $('totalColSpan').colSpan = adminAllView ? 10 : 9;
 
   const totalAmt = activeList.reduce((s, e) => s + Number(e.amount || 0), 0);
